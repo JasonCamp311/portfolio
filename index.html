@@ -725,7 +725,7 @@
   <section class="hero">
     <canvas class="dotgrid" aria-hidden="true"></canvas>
     <div class="hero-copy">
-      <p class="eyebrow"><b>Jason Camp</b> · Technology Supervisor, Lead Developer and Project Manager · Acture Solutions</p>
+      <p class="eyebrow"><b>Jason Camp</b> · AI Engineer, Lead Developer · Acture Solutions</p>
       <h1>Systems that ship <span class="accent" id="decrypt">and stay running.</span></h1>
       <p class="lede">
         I build and operate production software and infrastructure for a K-12 school district,
@@ -808,7 +808,7 @@
    EDIT BELOW THIS LINE TO UPDATE THE PORTFOLIO
    ================================================================ */
 
-const LAST_UPDATED = "2026-11-18";
+const LAST_UPDATED = "2026-12-07";
 
 /* Hero metrics strip. Keep numbers honest and current.
    num may be a string, or a function of the project pool the board is
@@ -819,15 +819,16 @@ const METRICS = [
   { num: "Retired", lbl: "SchoolDude license" },
   { num: (pool) => String(pool.length), lbl: "systems built and operated" },
   { num: "3-node",lbl: "TB5 inference cluster" },
-  { num: "138",   lbl: "team pull requests reviewed + merged" },
+  { num: "153",   lbl: "team pull requests reviewed + merged" },
 ];
 
 /* System board rows. id must match a project id below. */
 const BOARD = [
-  { id: "dev-team",     metric: "138 PRs reviewed" },
+  { id: "dev-team",     metric: "153 PRs reviewed" },
   { id: "ticketing",    metric: "50-75 tickets/wk" },
   { id: "registration", metric: "live for 2026-27 intake" },
   { id: "app-gallery",  metric: "reviewed before publish" },
+  { id: "health-monitor", metric: "10 apps, 5 servers checked" },
   { id: "business-assistant", metric: "pilot, 41 docs synced" },
   { id: "live-poll",    metric: "on-prem, teacher sign-in" },
   { id: "scan-station", metric: "server live, pilot setup" },
@@ -860,6 +861,10 @@ const ROADMAP = [
     note: "Expand from one general model to purpose-built agents for specific groups and skills as capacity and model releases allow."
   },
   {
+    title: "Our own forms in place of Jotform",
+    note: "Rebuilding our Jotform forms as our own apps so we can retire it: registration and signature apps on one shared form engine, and a maintenance request form a developer is building into the ticketing system. Under way."
+  },
+  {
     title: "RMM evaluation",
     note: "Evaluate a remote monitoring and management platform scoped to staff and admin devices only. Student devices are out of scope."
   },
@@ -874,19 +879,21 @@ const PROJECTS = [
     period: "2026 - present",
     role: "Lead developer and project manager · team of 3",
     tagline: "I lead two developers on the district's app work: I plan it, review every pull request, and decide what ships.",
-    summary: "In late September I started bringing two colleagues from the tech office on as developers. Both were new to Git and both code with AI assistants. I moved our apps into a shared GitHub organization and set up how we work: every change starts as an issue, goes on its own branch, and comes back as a pull request that I review. Only I merge, and I run the production deploys. I write the backlog for each project, keep one pinned tracking issue per project with the order of work, and wrote the team's handouts on our GitHub workflow, security and privacy checks, and app upkeep.",
+    summary: "In late September I started bringing two colleagues from the tech office on as developers. Both were new to Git and both code with AI assistants. I moved our apps into a shared GitHub organization and set up how we work: every change starts as an issue, goes on its own branch, and comes back as a pull request that I review. Nothing merges without my approval, and I run the production deploys. I write the backlog for each project, keep one pinned tracking issue per project with the order of work, and wrote the team's handouts on our GitHub workflow, security and privacy checks, and app upkeep.",
     stack: ["GitHub (issues, PRs, milestones, CODEOWNERS)", "GitHub Actions", "Dependabot", "Claude Code", "Microsoft Teams"],
     impact: [
-      "138 pull requests from the two developers reviewed and merged since late September, across the district's apps",
+      "153 pull requests from the two developers reviewed and merged since late September, across the district's apps",
       "Both developers started out new to Git; I taught the workflow on real issues from our backlog instead of a practice exercise",
       "Team handouts: How we work on GitHub; a security and privacy checklist; and Keeping our apps healthy, with a key rotation schedule, a register of where every key lives (no secret values in it), an upkeep calendar, and joiner and leaver steps",
       "Security review as team work: a developer wrote the October review of the maintenance app, and each finding became its own issue and pull request",
       "Dependabot alerts and an npm audit check across the team's repos, with dependency updates reviewed like any other pull request",
       "Kept the team moving through a vacation: daily check-ins to review, merge, and post each developer's next set of issues",
-      "November 2026: non-code work (network changes, device setup, accounts, vendor requests) now goes in GitHub too, in a shared operations repo with issue templates and a simple rule for where each issue goes"
+      "November 2026: non-code work (network changes, device setup, accounts, vendor requests) now goes in GitHub too, in a shared operations repo with issue templates and a simple rule for where each issue goes",
+      "December 2026: wrote our engineering standards so people and AI coding agents work to the same rules, and put them on a live dashboard (see Engineering Standards and App Health Monitor)",
+      "Wrote a how-to guide for each district app, with screenshots, for district leadership"
     ],
     lead: [
-      "Set the rules: work starts from an issue, one branch per change, every pull request reviewed by me, and only I merge",
+      "Set the rules: work starts from an issue, one branch per change, and every pull request reviewed by me; on the test app rebuild, a developer can merge once I've approved",
       "Turn each project into labeled issues and a pilot milestone; decisions that are mine get assigned to me so they don't block anyone",
       "Plan at the pace the team actually ships: a few days of well-scoped issues per person plus a fallback list, and stacked pull requests so nobody waits on a merge",
       "Answer product questions on the issue where they were asked, so the reasoning stays next to the code",
@@ -988,11 +995,15 @@ const PROJECTS = [
       "Traced an intermittent Chrome certificate error to handshake ordering in the server's TLS library, and fixed it with one certificate covering the Studio and every app address",
       "Every app upload posts a card to the IT Teams channel with the app, the teacher, and the automatic report's findings, linking straight to the review queue",
       "November 2026: reviewers can request changes on an app that's already live; the teacher's fix goes back through review and replaces the live version at the same address",
-      "Teachers get an email when changes are requested and when their app goes live, sent from the help desk mailbox so replies land where IT already looks"
+      "Teachers get an email when changes are requested and when their app goes live, sent from the help desk mailbox so replies land where IT already looks",
+      "Nightly check (live since November 30): every night it re-scans each live app with the current rules, confirms the files haven't changed since review, and opens each app in headless Chrome, recording and blocking anything that tries to send data out; I get an email only when something is new",
+      "Tuned the nightly check against the real apps so it stops crying wolf: a password box kept only in the browser (a teacher PIN) is now a note, not an alarm, and the student-name check needs a real first name before it flags a list",
+      "As of early December: 49 live apps from 24 teachers, 163 classroom videos, and 92 staff who have signed in"
     ],
     lead: [
       "Built and ship it myself in design rounds from the Director's mockups and notes",
-      "Smaller pieces (the front-door config, a friendly page for off-network visitors) now come from the team as pull requests I review"
+      "Smaller pieces (the front-door config, a friendly page for off-network visitors) now come from the team as pull requests I review",
+      "When the nightly check flags an app, a developer and I follow up with the teacher, and I can unpublish it right away if needed"
     ],
     operations: [
       "Source: district GitHub org; the deploy script runs the test suite before shipping to the server",
@@ -1059,7 +1070,9 @@ const PROJECTS = [
     lead: [
       "Merged the Director's full design mockup into the working app, and recorded what I left out and why",
       "Kept the scope to offboarding until it's proven, with onboarding built but switched off",
-      "A developer on my team aligned the steps with the workflow HR already uses, through a pull request I reviewed and merged"
+      "A developer on my team aligned the steps with the workflow HR already uses, through a pull request I reviewed and merged",
+      "December 2026: deployed the team's next round: HR can reopen a signature or sign-off, and the reason someone is leaving is visible only to their supervisor and HR",
+      "Had the developer write a plain-language guide to the whole process, and reviewed each draft against how the app actually behaves"
     ],
     operations: [
       "Source: district GitHub org; the deploy script refuses uncommitted changes and runs the tests first",
@@ -1089,19 +1102,23 @@ const PROJECTS = [
       "37 automated tests (24 in the app, 13 in the relay), including link tampering",
       "Version 1.0 signed with a Developer ID, notarized by Apple, and delivered as a Mosyle package with its profiles",
       "Rebuild: a release script now produces two signed, notarized packages, one for student Macs and one for teacher Macs, so the teacher app never lands on a student machine",
-      "Rebuild: about 240 automated tests in the app plus the relay's own suite"
+      "Rebuild: about 330 automated tests in the app plus the relay's own suite",
+      "December 2026: version 2.0.2 built, signed, and notarized for a Mac pilot through Mosyle"
     ],
     lead: [
       "Split the rebuild into 33 issues across the two developers and me, with a pinned tracker for the order of work",
-      "Pull requests go to the rebuild branch and only I merge; nine merged in the first two days, with 96 tests passing",
+      "Pull requests go to the rebuild branch and need my approval to merge; nine merged in the first two days, with 96 tests passing",
       "Made the app fail closed: if the lock can't start, the test doesn't",
       "A developer's classroom test found Bonjour discovery fails across subnets on the same Wi-Fi; that became a design decision I own instead of a surprise at launch",
       "About 55 pull requests merged on the rebuild in its first ten days, most from the two developers",
-      "Decided hand-ins go through the relay instead of AirDrop, which students have turned off anyway"
+      "Decided hand-ins go through the relay instead of AirDrop, which students have turned off anyway",
+      "Brought the iPad back in scope at the end of November as a student-only app, with teachers monitoring from their MacBooks, and gave a developer a queue of issues to get it ready",
+      "Ran a security review of the rebuild before the pilot and turned each finding into its own tracked issue",
+      "Decided students start a test only with the teacher's code, not by opening a link"
     ],
     operations: [
       "Source: district GitHub org (private)",
-      "Version 1.0 test-Mac pilot through Mosyle; the rebuild is in development and in demo with the Director",
+      "Version 2.0.2 of the rebuild is packaged for a Mac pilot through Mosyle; the student iPad version is in testing",
       "The rebuild's relay runs on the district Mac mini, reachable only on the district network",
       "The version 1 relay is dependency-free Node and holds everything in memory"
     ],
@@ -1122,7 +1139,9 @@ const PROJECTS = [
       "The parent's confirmation email leaves out the child's name, in case the address was mistyped",
       "\"Mark sent home\" links carry the parent's address sealed with AES-256-GCM, work once, and expire in 30 days",
       "The claim form is behind Turnstile and a per-address limit, because every claim makes the district send email",
-      "Matches the prototype pixel for pixel at desktop width, with phone layouts added"
+      "Matches the prototype pixel for pixel at desktop width, with phone layouts added",
+      "November 2026: the claim form no longer asks for the child's name at all; parents give their own name and the office matches from that",
+      "Staff can add notes to items, and parents can leave a note for staff that goes only into the email, never into the database"
     ],
     lead: [
       "Built from the Director's prototype and brief, and flagged where the build departs from it",
@@ -1232,14 +1251,19 @@ const PROJECTS = [
       "Teachers sign in with Microsoft and need the Teacher app role; students join with a code",
       "Works through the district's web server without WebSockets: phones fall back to checking for updates every 2 seconds",
       "Nightly database backups with a tested restore",
-      "Admin page to move a poll and its sessions to another teacher, export results, or delete them"
+      "Admin page to move a poll and its sessions to another teacher, export results, or delete them",
+      "December 2026: each poll is either anonymous or students sign in with their school Microsoft account, chosen in the poll's settings; results keep only the student's name",
+      "Teachers can build polls from home through a build-only door, while running a poll and every student answer stay on the district network",
+      "Names students type are no longer saved on their phones, and results are kept 90 days, with a CSV download for anything longer",
+      "Load-tested with 1,000 simulated phones in one poll"
     ],
     lead: [
       "Agreed the cutover with the Director before moving the address, since it switched off his version",
       "Handed the follow-up work (backups, the join count, the reconnect message, a student sign-in plan) to a developer as issues, and reviewed each pull request"
     ],
     operations: [
-      "Runs as its own service account on the district Mac mini, reachable only on the district network",
+      "Runs as its own service account on the district Mac mini; polls run only on the district network",
+      "Off the network, only the poll builder is reachable, through a tunnel that carries no student data; I signed off on that as an exception for staff-only data",
       "Backups run nightly as a separate service"
     ],
     media: []
@@ -1248,22 +1272,61 @@ const PROJECTS = [
     id: "health-monitor",
     name: "App Health Monitor",
     category: "district",
-    status: "build",
+    status: "live",
     period: "2026",
-    role: "Designed and built it",
-    tagline: "A nightly check of every district app and server against our own standards, with a fix button for the safe ones.",
-    summary: "With more apps and more people working on them, I wanted one page that says what's out of line. Each night it checks every app and server against the team's security checklist and upkeep handout: software updates, open security alerts, keys due for rotation, backups, and where personal data lives. Every finding shows the line of the standard it comes from. The layout follows AWS Trusted Advisor: four category cards with the worst findings first.",
-    stack: ["Node.js", "Express", "SQLite", "Microsoft Entra ID", "GitHub API", "launchd"],
+    role: "Designed, built, and deployed it",
+    tagline: "One page that checks every district app and server against our own standards overnight, shows every rule we hold ourselves to, and has a fix button for the safe ones.",
+    summary: "With more apps and more people working on them, I wanted one page that says what's out of line. It checks 10 apps and 5 servers against the team's standards: software updates, open security alerts, certificates, keys due for rotation, backups, file permissions, and where personal data lives. Every finding shows the line of the standard it comes from. The layout follows AWS Trusted Advisor: four category cards (security, privacy, updates, codebase) with the worst findings first. In December it grew into the dashboard for all of our standards, not just the ones a script can check, and it went live on our district server on December 7.",
+    stack: ["Node.js", "Express 5", "SQLite (node:sqlite)", "Microsoft Entra ID", "GitHub API", "Cloudflare API (read-only)", "Microsoft Graph mail", "SSH forced commands", "launchd"],
     impact: [
-      "Fixes show the exact commands before they run, and every fix starts switched off until it has been tried by hand",
-      "The web page and the worker run as separate accounts; only the worker holds tokens, and it can run only a read-only probe and an allowlisted fix script",
-      "Identity, cloud, and device management items are checklists, never automatic changes",
-      "Nightly summary to an IT Teams channel",
-      "33 tests; CI runs the tests and an npm audit on every pull request"
+      "A standards page lists all 124 rules and says honestly how each one is held right now: checked by the dashboard, enforced automatically by our tooling, a task people do, or held in code review",
+      "Tasks no script can check, like access reviews and a backup restore test, get marked done with a date and a note, and the page shows when each is due next",
+      "Checks run on the schedule the standards set (daily, weekly, or every two weeks) instead of everything every night, and the page shows when each one last ran",
+      "A test fails if a check isn't tied to a rule, or a rule points at a check that doesn't exist, so the page and the standards can't drift apart",
+      "The cluster head node and the three caching servers are checked over SSH with a key that can only run one read-only script",
+      "Fixes show the exact commands before anything runs, the worker re-checks that the problem is still there, and every fix starts switched off until I've tried it by hand",
+      "Identity, cloud, and device management items show up as steps for a person, never automatic changes",
+      "Results that can't be checked are shown as \"Could not check\" and never counted as passing",
+      "The first real runs found things worth fixing; for example, security alerts were turned off on two app repos, and I turned them on that day",
+      "Setting it up also turned up a certificate renewal problem on the shared front door that would have failed in January; that's fixed",
+      "51 tests; CI runs the tests and an npm audit on every pull request"
+    ],
+    lead: [
+      "Took it from design to live in about a month, in small pull requests: the standards page, the schedule, email, and the first-install fixes each went in on their own"
     ],
     operations: [
-      "Not deployed yet; the setup handoff list is in the repo",
-      "Sign-in limited to admins I assign"
+      "Runs on the district Mac mini as two service accounts: the web page holds only the sign-in secret, and the worker holds the tokens and may run only a read-only probe and an allowlisted fix script",
+      "The list of apps, servers, and allowed fixes is owned by root, so neither service can change what it's allowed to touch",
+      "Reachable only on the district network, with sign-in limited to admins I assign (view or fix)",
+      "Email summaries are built (sent only when something is new) and get switched on next",
+      "Runbook: README and a step-by-step setup guide in the repo"
+    ],
+    media: []
+  },
+  {
+    id: "standards",
+    name: "Engineering Standards (People and AI Agents)",
+    category: "district",
+    status: "build",
+    period: "2026",
+    role: "Wrote them and built the tooling",
+    tagline: "One set of written rules for how district apps get built, which our AI coding agents follow and our tooling enforces.",
+    summary: "Most of our code is now written with AI coding agents, by me and by the two developers I lead. I wanted every agent and every person working to the same rules, so in December I turned our team handouts and past decisions into 124 rules in 18 areas: security, network, data, access, secrets, Git, dependencies, testing, deploys, hosting, monitoring, backups, docs, design, AI, devices, and vendors. Each rule says whether it's a must or a should, where it came from, how often it's checked, and what checks it. A short list of hard stops always applies, like never listening on every network address, no student data on a vendor without a signed data agreement, and agents never merging their own work. The App Health Monitor reads the same rules file, so the dashboard and the standards stay in step.",
+    stack: ["Markdown + JSON rules", "Claude Code plugin (hooks)", "Codex rules", "GitHub Actions", "Bash"],
+    impact: [
+      "A Claude Code plugin with hooks that stops an agent before it breaks a hard stop, such as committing a secret, binding a server to 0.0.0.0, or pushing to main",
+      "A CI check that any district repo can run on its pull requests",
+      "Every rule says how often it's checked, from every action to once a year, so checks run as often as they need to and no more",
+      "Mapped to NIST CSF 2.0, the framework state rules say our data privacy policy has to align with, and to CIS Controls v8.1",
+      "Tuned so it doesn't get in the way of team work: draft rules ask instead of block, and only the hard stops halt an agent"
+    ],
+    lead: [
+      "Built from what the team already agreed in our handouts, so nothing in it comes as a surprise",
+      "Rolling it out to the developers once the last review rounds are merged"
+    ],
+    operations: [
+      "Source: a private repo in the district GitHub org, versioned like code",
+      "Running on my own machine first; enforced so far for agent behavior, networking, and secrets, with the rest as drafts"
     ],
     media: []
   },
