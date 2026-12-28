@@ -5,24 +5,24 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#F2F0E9" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#121310" media="(prefers-color-scheme: dark)">
-<title>Jason Camp · Systems Portfolio</title>
-<meta name="description" content="Production software and infrastructure built and operated by Jason Camp: K-12 district systems, self-hosted AI, and a home lab.">
+<meta name="theme-color" content="#D5DEFD" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1D2A5C" media="(prefers-color-scheme: dark)">
+<title>Jason Camp, AI Engineer and Lead Developer</title>
+<meta name="description" content="Software and private AI that a K-12 district works on every day, built and run by Jason Camp and the team he leads.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Jason Camp">
-<meta property="og:title" content="Jason Camp · Systems Portfolio">
-<meta property="og:description" content="Production software and infrastructure built and operated by Jason Camp: K-12 district systems, self-hosted AI, and a home lab.">
+<meta property="og:title" content="Jason Camp, AI Engineer and Lead Developer">
+<meta property="og:description" content="Software and private AI that a K-12 district works on every day, built and run by Jason Camp and the team he leads.">
 <meta property="og:url" content="https://jasoncamp311.github.io/portfolio/">
-<meta property="og:image" content="https://jasoncamp311.github.io/portfolio/assets/party-theater-lobby.png">
-<meta property="og:image:width" content="1440">
-<meta property="og:image:height" content="900">
-<meta property="og:image:alt" content="Lobby with the avatar customizer, captured live from the dev server">
+<meta property="og:image" content="https://jasoncamp311.github.io/portfolio/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Jason Camp, AI Engineer and Lead Developer, beside a rack of live systems with a cat asleep on top">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Jason Camp · Systems Portfolio">
-<meta name="twitter:description" content="Production software and infrastructure built and operated by Jason Camp: K-12 district systems, self-hosted AI, and a home lab.">
-<meta name="twitter:image" content="https://jasoncamp311.github.io/portfolio/assets/party-theater-lobby.png">
-<meta name="twitter:image:alt" content="Lobby with the avatar customizer, captured live from the dev server">
+<meta name="twitter:title" content="Jason Camp, AI Engineer and Lead Developer">
+<meta name="twitter:description" content="Software and private AI that a K-12 district works on every day, built and run by Jason Camp and the team he leads.">
+<meta name="twitter:image" content="https://jasoncamp311.github.io/portfolio/assets/og.jpg">
+<meta name="twitter:image:alt" content="Jason Camp, AI Engineer and Lead Developer, beside a rack of live systems with a cat asleep on top">
 <!-- ================================================================
   HOW TO UPDATE THIS PORTFOLIO
   ================================================================
@@ -35,7 +35,8 @@
       id       unique slug, e.g. "ticketing"
       name     project title
       category "district", "personal", or "games"
-      status   "live" | "build" | "design"
+      status   "live" | "build" | "design" | "done"
+      hide     optional true: keep the entry here but off the page
       period   e.g. "2025 - present"
       tagline  one line shown on the card
       summary  2-4 sentences for the detail view
@@ -65,19 +66,22 @@
     or short clips (.mp4, keep them under ~15s, screen-recorded) in it.
     Then point the media src at them. Nothing else to do.
 
-  TO CHANGE THE HERO METRICS, SYSTEM BOARD, OR "PROPOSED NEXT":
-    Edit the METRICS, BOARD, and ROADMAP arrays, right above PROJECTS.
+  TO CHANGE WHAT PEOPLE SEE FIRST:
+    Above PROJECTS are the short curated lists: METRICS (headline
+    numbers), BOARD (the rack in the hero), FEATURED (the three case
+    studies), ALSO (three short stories), PLAY (after hours; the first
+    is shown large), ROADMAP (what's next) and CONTACT (footer links).
+    Each points at a project by id. The text in the "I lead the team"
+    band is in the HTML.
 
-  DISTRICT VIEW:
-    Open the page with ?view=district to start on the District filter,
-    hide the Game Dev filter, and scope the system board and its count
-    line to district projects only. No param = the full page.
+  WORK-ONLY VIEW:
+    ?view=district hides the after-hours section and every personal
+    project, and counts district projects only. No param = full page.
 
   PRINT / PDF HANDOUT:
-    File > Print (or Save as PDF) prints the hero, every district
-    project as a flat section (name, status, period, summary, stack,
-    impact, operations), and the "Proposed next" list. Nav, filters,
-    footer, the detail dialog, and media are not printed.
+    File > Print gives the full handout: the intro, the numbers, every
+    district project in detail, and what's next. The "Print a summary"
+    button gives a short version with one line per project. Images and personal projects are not printed.
 
   LAST_UPDATED near the top of the script stamps the footer.
 ================================================================ -->
@@ -91,766 +95,666 @@
 <style>
   :root{
     color-scheme:light;
-    --paper:#F2F0E9;
-    --panel:#FBFAF5;
-    --ink:#1A1D1B;
-    --slate:#5C5F58;
-    --line:#CFCBBC;
-    --rule:#1A1D1B;
-    --terminal:#151713;
-    --terminal-ink:#D5D2C6;
-    --accent:#2354C7;
-    --accent-soft:#E8ECF8;
-    --ok:#1E6E52;
-    --ok-soft:#E4EFE7;
-    --build:#B07C14;
-    --build-soft:#F5EDD8;
-    --build-ink:#855C0A;
-    --design:#6E7267;
-    --design-soft:#EAE8DD;
-    --design-ink:#5E6258;
-    --shadow:rgba(26,29,27,.08);
-    --radius:0px;
-    --maxw:1120px;
+    --paper:#FCFBFA;--panel:#F3F1F6;--ink:#222B4B;--slate:#555E7C;--line:#DDDFEA;--rule:#222B4B;
+    --terminal:#1D2547;--terminal-ink:#D3D6DF;
+    --accent:#3553BE;--sun:#FFCB6B;
+    --ok:#166B4D;--ok-soft:#D8F0E4;--build-ink:#7A5200;--build-soft:#FFEFC9;--build:#B07C14;
+    --design:#6B7180;--design-soft:#E9EAF1;--design-ink:#555E7C;
+    --shadow:rgba(38,48,96,.4);--maxw:1200px;--glow:rgba(255,214,170,.85);
+    --dawn:#FFF4EA;--g-page:linear-gradient(#FFF4EA,#FCFBFA 1400px,#F8F6FC);
+    --g-hero:linear-gradient(165deg,#C9DAFF 0%,#DCDDFB 38%,#FBE3DC 74%,#FFF4EA 100%);
+    --g-btn:linear-gradient(100deg,#3C5BD0,#2A6FA8);
+    --g-team:linear-gradient(135deg,#2E3C78,#38599A 55%,#33718A);
+    --g-archive:linear-gradient(#F8F6FC,#E3E9FC 30%,#FBE9E1 70%,#F8F6FC);
+    --t-mint:linear-gradient(135deg,#D3EFE0,#C4E3EE);--t-apricot:linear-gradient(135deg,#FFEBC8,#FFD5C0);--t-sky:linear-gradient(135deg,#D0DFFF,#DED7FA);
+    --display:"Archivo",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace;
   }
-  /* Dark palette: applied for the OS "dark" preference (unless the visitor has
-     explicitly chosen light) and whenever the toggle sets data-theme="dark". */
+  /* Dark palette: the OS "dark" preference (unless the visitor chose light)
+     and whenever the toggle sets data-theme="dark". Keep the two in step. */
   @media (prefers-color-scheme: dark){
     :root:not([data-theme="light"]){
       color-scheme:dark;
-      --paper:#121310;
-      --panel:#1A1B16;
-      --ink:#EBE9DD;
-      --slate:#A09E8F;
-      --line:#34352C;
-      --rule:#EBE9DD;
-      --terminal:#0C0D0A;
-      --terminal-ink:#C9C7B8;
-      --accent:#7FA1F2;
-      --accent-soft:#1D2436;
-      --ok:#4CB98A;
-      --ok-soft:#17281F;
-      --build:#D9A63E;
-      --build-soft:#2B2413;--build-ink:#D9A63E;
-      --design:#8E9186;
-      --design-soft:#22231C;--design-ink:#8E9186;
-      --shadow:rgba(0,0,0,.5);
+      --paper:#171C33;--panel:#222845;--ink:#EEF0FA;--slate:#B0B8D4;--line:#363E63;--rule:#EEF0FA;
+      --accent:#A9BEF5;--ok:#6FD3A8;--ok-soft:#1D3D3A;--build-ink:#F2CC73;--build-soft:#43391F;--build:#E0AE4A;
+      --design:#8E94A3;--design-soft:#303A5C;--design-ink:#B0B8D4;--shadow:rgba(5,8,25,.6);--glow:rgba(214,130,120,.35);
+      --dawn:#2C2A4A;--g-page:linear-gradient(#2C2A4A,#171C33 1400px,#1A1F3A);
+      --g-hero:linear-gradient(165deg,#1D2A5C 0%,#2C3468 42%,#4A3B66 78%,#2C2A4A 100%);
+      --g-btn:linear-gradient(100deg,#4363D6,#2C72AC);
+      --g-team:linear-gradient(135deg,#29346A,#30508C 55%,#2C6379);
+      --g-archive:linear-gradient(#1A1F3A,#252C54 30%,#33294A 70%,#1A1F3A);
+      --t-mint:linear-gradient(135deg,#1F4748,#24425C);--t-apricot:linear-gradient(135deg,#54402F,#5A3A44);--t-sky:linear-gradient(135deg,#2B3C74,#40386E);
     }
   }
   :root[data-theme="dark"]{
     color-scheme:dark;
-    --paper:#121310;
-    --panel:#1A1B16;
-    --ink:#EBE9DD;
-    --slate:#A09E8F;
-    --line:#34352C;
-    --rule:#EBE9DD;
-    --terminal:#0C0D0A;
-    --terminal-ink:#C9C7B8;
-    --accent:#7FA1F2;
-    --accent-soft:#1D2436;
-    --ok:#4CB98A;
-    --ok-soft:#17281F;
-    --build:#D9A63E;
-    --build-soft:#2B2413;--build-ink:#D9A63E;
-    --design:#8E9186;
-    --design-soft:#22231C;--design-ink:#8E9186;
-    --shadow:rgba(0,0,0,.5);
+    --paper:#171C33;--panel:#222845;--ink:#EEF0FA;--slate:#B0B8D4;--line:#363E63;--rule:#EEF0FA;
+    --accent:#A9BEF5;--ok:#6FD3A8;--ok-soft:#1D3D3A;--build-ink:#F2CC73;--build-soft:#43391F;--build:#E0AE4A;
+    --design:#8E94A3;--design-soft:#303A5C;--design-ink:#B0B8D4;--shadow:rgba(5,8,25,.6);--glow:rgba(214,130,120,.35);
+    --dawn:#2C2A4A;--g-page:linear-gradient(#2C2A4A,#171C33 1400px,#1A1F3A);
+    --g-hero:linear-gradient(165deg,#1D2A5C 0%,#2C3468 42%,#4A3B66 78%,#2C2A4A 100%);
+    --g-btn:linear-gradient(100deg,#4363D6,#2C72AC);
+    --g-team:linear-gradient(135deg,#29346A,#30508C 55%,#2C6379);
+    --g-archive:linear-gradient(#1A1F3A,#252C54 30%,#33294A 70%,#1A1F3A);
+    --t-mint:linear-gradient(135deg,#1F4748,#24425C);--t-apricot:linear-gradient(135deg,#54402F,#5A3A44);--t-sky:linear-gradient(135deg,#2B3C74,#40386E);
   }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth;background:var(--paper)}
-  body{
-    background:var(--paper) !important;
-    color:var(--ink);
-    font-family:"IBM Plex Sans",system-ui,sans-serif;
-    font-size:16px;line-height:1.55;
-    -webkit-font-smoothing:antialiased;
-  }
-  ::selection{background:var(--accent);color:var(--paper)}
+  *,*::before,*::after{box-sizing:border-box}
+  *{margin:0;padding:0;min-width:0}
+  html{scroll-behavior:smooth;background:var(--paper);scroll-padding-top:76px}
+  body{background:var(--paper);color:var(--ink);font:17px/1.6 "IBM Plex Sans",system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased;overflow-x:clip}
+  ::selection{background:var(--sun);color:#11141C}
   a{color:var(--accent)}
-  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
-  .mono{font-family:"IBM Plex Mono",monospace}
+  img,video{max-width:100%}
+  button{font:inherit}
+  :focus-visible{outline:3px solid var(--sun);outline-offset:3px;box-shadow:0 0 0 2px #11141C}
+  [hidden]{display:none !important}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 max(24px,4vw)}
+  .band{padding-block:clamp(56px,8vw,104px)}
+  .sr-only{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
+  h1,h2,h3{font-family:var(--display);line-height:1.08;letter-spacing:-.02em;text-wrap:balance}
+  h2{font-size:clamp(30px,4vw,46px);font-weight:800}
+  .intro{margin-top:14px;max-width:60ch;color:var(--slate)}
 
   /* ---------- header ---------- */
-  header.top{
-    border-bottom:2px solid var(--rule);
-    background:var(--paper);
-  }
-  .top-inner{
-    display:flex;align-items:center;justify-content:space-between;
-    padding:16px 24px;gap:16px;flex-wrap:wrap;
-  }
-  .brand{display:flex;align-items:center;gap:10px}
-  .brand .name{font-family:"Archivo",sans-serif;font-weight:800;font-size:16px;
-    letter-spacing:.02em;text-transform:uppercase}
-  .top-links{display:flex;gap:22px;font-size:12px;align-items:center;
-    letter-spacing:.08em;text-transform:uppercase}
-  .top-links a{color:var(--slate);text-decoration:none}
-  .top-links a:hover{color:var(--accent)}
-  .theme-toggle{
-    display:inline-flex;align-items:center;gap:7px;
-    font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.08em;
-    text-transform:uppercase;
-    padding:6px 12px;border:1px solid var(--line);border-radius:0;
-    background:transparent;color:var(--slate);cursor:pointer;
-    transition:border-color .15s ease,color .15s ease;
-  }
-  .theme-toggle:hover{border-color:var(--accent);color:var(--accent)}
+  header.top{position:sticky;top:0;z-index:20;background:var(--field);color:#fff}
+  .top-inner{display:flex;align-items:center;gap:6px 26px;min-height:64px;flex-wrap:wrap;padding-block:8px}
+  .brand{margin-right:auto;font:800 19px/1 var(--display);letter-spacing:-.01em;color:#fff;text-decoration:none}
+  .top-links{display:flex;gap:4px 22px;align-items:center;font-size:15px;font-weight:500}
+  .top-links a{color:#fff;text-decoration:none;padding:10px 0}
+  .top-links a:hover{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+  .theme-toggle{min-height:40px;padding:0 14px;border:1px solid rgba(255,255,255,.5);border-radius:6px;background:none;color:#fff;cursor:pointer;font-size:15px}
+  .theme-toggle:hover{background:#fff;color:#11141C}
+  .theme-toggle kbd{font:12px var(--mono);border:1px solid currentColor;border-radius:3px;padding:0 5px;margin-left:5px;opacity:.8}
 
   /* ---------- hero ---------- */
-  .hero{padding:64px 0 40px}
-  .eyebrow{
-    font-family:"IBM Plex Mono",monospace;font-size:12.5px;letter-spacing:.14em;
-    color:var(--slate);text-transform:uppercase;margin-bottom:18px;
-  }
-  .eyebrow b{color:var(--ink);font-weight:600}
-  h1{
-    font-family:"Archivo",sans-serif;
-    font-weight:800;
-    font-size:clamp(38px,6vw,68px);
-    line-height:0.99;
-    letter-spacing:-0.02em;
-    max-width:16ch;
-  }
-  h1 .accent{color:var(--accent)}
-  .hero p.lede{
-    margin-top:20px;max-width:56ch;color:var(--slate);font-size:17px;
-  }
-  .metrics{
-    margin-top:38px;display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
-    border-top:1px solid var(--rule);border-bottom:1px solid var(--line);
-  }
-  .metric{padding:20px 18px 20px 0;border-right:1px solid var(--line)}
-  .metric:last-child{border-right:none}
-  .metric:not(:first-child){padding-left:18px}
-  .metric .num{font-family:"Archivo",sans-serif;font-weight:800;font-size:28px;letter-spacing:-.01em}
-  .metric .lbl{font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--slate);
-    text-transform:uppercase;letter-spacing:.08em;margin-top:4px}
+  .hero{background:linear-gradient(var(--field),var(--field-deep));color:#fff;overflow:hidden}
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:0 clamp(32px,6vw,88px);align-items:end}
+  .hero-copy{align-self:center;padding-block:clamp(48px,7vw,96px)}
+  .who{font-weight:600;font-size:18px}
+  .who span{display:block;font-weight:400;color:#D6DFFF}
+  h1{font-weight:800;font-size:clamp(42px,5.6vw,76px);line-height:1;margin-top:22px}
+  .lede{margin-top:22px;max-width:46ch;font-size:19px;line-height:1.55;color:#E9EEFF}
+  .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+  .btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:6px;font-weight:600;font-size:16px;
+    text-decoration:none;cursor:pointer;border:2px solid transparent;background:var(--sun);color:#11141C}
+  .btn:hover{background:#fff}
+  .btn.line{background:none;border-color:rgba(255,255,255,.6);color:#fff}
+  .btn.line:hover{background:#fff;color:#11141C}
 
-  /* ---------- system board (signature) ---------- */
-  .board{margin:44px 0 8px}
-  .board-head{
-    display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:4px 16px;
-    font-family:"IBM Plex Mono",monospace;font-size:12.5px;
-    text-transform:uppercase;letter-spacing:.12em;color:var(--slate);
-    margin-bottom:10px;
-  }
-  .board-panel{
-    border-top:2px solid var(--rule);
-  }
-  /* The board is drawn as rack elevations: one rack per category, one
-     2U unit per system, U numbers on the left rail (they count up from
-     the floor, like a real rack). Only the status LEDs carry color. */
-  .board .board-panel{border-top:none}
-  .racks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:22px 28px}
-  .rack-cap{
-    display:flex;justify-content:space-between;align-items:baseline;gap:12px;
-    padding-bottom:8px;
-  }
-  .rack-cap .rname{font-family:"Archivo",sans-serif;font-weight:800;font-size:17px;letter-spacing:-.005em}
-  .rack-cap .rmeta{font-family:"IBM Plex Mono",monospace;font-size:11.5px;color:var(--slate)}
-  .rack-frame{
-    display:grid;grid-template-columns:34px minmax(0,1fr) 16px;
-    border:2px solid var(--rule);border-width:9px 2px;
-    background:var(--paper);position:relative;
-  }
-  .rack-frame::after{ /* feet */
-    content:"";position:absolute;left:10px;right:10px;bottom:-15px;height:6px;
-    background:linear-gradient(90deg,var(--rule) 0 26px,transparent 26px calc(100% - 26px),var(--rule) calc(100% - 26px));
-  }
-  .rail{
-    background:
-      repeating-linear-gradient(to bottom,transparent 0 6px,var(--line) 6px 10px,transparent 10px 16px)
-      right 4px top 0/4px 100% no-repeat;
-  }
-  .rail.l{border-right:1px solid var(--line)}
-  .rail.r{border-left:1px solid var(--line);background-position:center top}
-  .rail span{
-    display:block;height:32px;line-height:32px;padding-left:5px;
-    font-family:"IBM Plex Mono",monospace;font-size:10px;color:var(--slate);opacity:.75;
-  }
-  .unit{
-    display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:12px;align-items:center;
-    height:64px;padding:0 12px 0 10px;
-    background:var(--panel);border-bottom:1px solid var(--line);
-    text-decoration:none;color:inherit;position:relative;
-    transition:transform .22s cubic-bezier(.2,.8,.2,1),box-shadow .22s ease;
-  }
-  .unit:last-child{border-bottom:none}
-  a.unit:hover,a.unit:focus-visible{transform:translateX(10px);box-shadow:0 6px 18px var(--shadow);z-index:1}
-  a.unit:focus-visible{outline-offset:-2px}
-  .u-leds{display:flex;flex-direction:column;gap:7px;align-items:center}
-  .led{width:6px;height:6px;border-radius:50%;background:var(--line);transition:background .25s ease,box-shadow .25s ease}
-  .racks.on .unit .led.pwr{transition-delay:calc(var(--i) * 85ms)}
-  .racks.on .unit.live .pwr{background:var(--ok);box-shadow:0 0 6px var(--ok)}
-  .racks.on .unit.build .pwr{background:var(--build);box-shadow:0 0 6px var(--build);animation:ledbuild 1.8s steps(1) infinite calc(var(--i) * 85ms + .6s)}
-  .racks.on .unit.design .pwr{background:transparent;box-shadow:inset 0 0 0 1.5px var(--design)}
-  .racks.on .unit.live .act.lit{background:var(--ok);box-shadow:0 0 4px var(--ok);transition:none}
-  @keyframes ledbuild{50%{background:var(--line);box-shadow:none}}
-  @keyframes rise{to{opacity:1;transform:none}}
-  .u-body{min-width:0;display:flex;flex-direction:column;gap:1px}
-  .u-name{font-family:"Archivo",sans-serif;font-weight:700;font-size:15px;letter-spacing:-.005em;
-    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .u-tag{font-size:13px;color:var(--slate);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .u-lcd{
-    font-family:"IBM Plex Mono",monospace;font-size:11px;line-height:1.3;max-width:128px;
-    background:var(--terminal);color:var(--terminal-ink);padding:5px 8px;
-    box-shadow:inset 0 0 0 1px rgba(255,255,255,.06),inset 0 1px 6px rgba(0,0,0,.5);
-  }
-  .unit.blank{display:block;background:var(--panel)}
-  .unit.blank::before{ /* vent slots on a blanking panel */
-    content:"";position:absolute;inset:20px 18% 20px 40px;opacity:.7;
-    background:repeating-linear-gradient(90deg,var(--line) 0 2px,transparent 2px 9px);
-  }
+  /* The rack: every faceplate is a real system and opens its write-up. */
+  .rack{position:relative;padding-top:118px;width:100%;max-width:540px;justify-self:end}
+  .rack::after{content:"";position:absolute;z-index:0;left:-6%;right:-14%;bottom:0;height:16px;background:rgba(5,9,32,.45)}
+  .cabinet{position:relative;z-index:1;background:#151925;padding:14px 14px 18px;margin-bottom:16px;border-radius:8px 8px 3px 3px;
+    box-shadow:inset 0 3px 0 #3A425A,inset -10px 0 0 #0D101A}
+  .cabinet::before,.cabinet::after{content:"";position:absolute;bottom:-9px;width:46px;height:9px;background:#0D101A}
+  .cabinet::before{left:24px}.cabinet::after{right:24px}
+  .unit{position:relative;display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:14px;align-items:center;width:100%;min-height:50px;
+    padding:5px 26px;margin-bottom:5px;border:0;border-radius:3px;text-align:left;cursor:pointer;color:#11141C;
+    background:linear-gradient(#FBFAF6 0 82%,#D9D7CE);transition:transform .22s cubic-bezier(.2,.8,.2,1),background-color .3s}
+  .unit::before,.unit::after{content:"";position:absolute;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:#9FA1A3;box-shadow:inset 0 1px 1px #55585E}
+  .unit::before{left:9px}.unit::after{right:9px}
+  .unit:hover,.unit:focus-visible{transform:translateX(-14px);z-index:2}
+  .unit b{font:700 16px/1.2 var(--display)}
+  .unit i{font-style:normal;font-size:14px;color:#4A4F5B;text-align:right}
+  .lamp{width:12px;height:12px;border-radius:50%;background:#B8BABD;box-shadow:inset 0 0 0 2px rgba(17,20,28,.25);transition:background .15s calc(var(--i,0)*70ms)}
+  .on .unit.live .lamp{background:#14A56B;box-shadow:inset 0 0 0 2px #0B6B45}
+  .on .unit.build .lamp{background:#FFB81F;box-shadow:inset 0 0 0 2px #A87100}
+  .on .unit.live .lamp.blip{background:#7DF0BF;transition:none}
+  .rack:not(.on) .unit{background:linear-gradient(#C9C9C8 0 82%,#A9A9A6)}
+  .plinth{display:flex;align-items:center;gap:12px;padding:8px 14px 0 10px;color:#C9CFDF;font-size:14px;min-height:46px}
+  .plinth span{flex:1}
+  .power{width:62px;height:32px;border-radius:5px;border:2px solid #4A5370;background:#0A0D16;cursor:pointer;padding:3px;display:flex;position:relative}
+  .power::after{content:"";position:absolute;inset:-8px} /* 44px+ target */
+  .power::before{content:"";width:26px;height:100%;border-radius:2px;background:#6B7390;transition:transform .16s,background .16s}
+  .power[aria-pressed="true"]::before{transform:translateX(26px);background:var(--sun)}
+  .cat{position:absolute;z-index:2;top:0;right:30px;width:210px;height:124px;background:none;border:0;cursor:pointer}
+  .cat svg{display:block;width:100%;height:100%;overflow:visible}
+  .cat .eyes-open{display:none}
+  .cat.awake .eyes-open{display:block}.cat.awake .eyes-shut{display:none}
+  .cat .tail{transform-origin:26px 98px;animation:tail 5s ease-in-out infinite}
+  @keyframes tail{0%,70%,100%{transform:none}80%{transform:rotate(7deg)}90%{transform:rotate(-4deg)}}
+  .cat-says{position:absolute;z-index:3;right:232px;top:22px;background:#fff;color:#11141C;font-size:15px;line-height:1.35;padding:9px 13px;border-radius:8px 8px 0 8px;
+    width:max-content;max-width:190px;opacity:0;transform:translateY(5px);transition:.2s;pointer-events:none}
+  .cat-says.show{opacity:1;transform:none}
 
-  /* ---------- proposed next (roadmap) ---------- */
-  .roadmap{margin:36px 0 8px}
-  .roadmap-row{
-    display:grid;grid-template-columns:36px 1fr;gap:3px 14px;align-items:baseline;
-    padding:13px 4px;border-bottom:1px solid var(--line);
-    opacity:0;transform:translateY(6px);
-    animation:rise .5s ease forwards;
-    animation-delay:calc(var(--i) * 90ms);
-  }
-  .roadmap-row .idx{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--slate);opacity:.6;grid-row:span 2}
-  .roadmap-row .rtitle{font-weight:600}
-  .roadmap-row .rnote{color:var(--slate);font-size:14px;grid-column:2}
+  /* ---------- headline numbers ---------- */
+  .metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;padding-block:38px}
+  .numbers{border-bottom:1px solid var(--line)}
+  .metric .num{font:800 clamp(34px,3.8vw,48px)/1 var(--display);letter-spacing:-.03em}
+  .metric .lbl{margin-top:9px;font-size:16px;line-height:1.4;color:var(--slate);max-width:24ch}
 
-  /* ---------- print sheet (only rendered on paper) ---------- */
-  .print-sheet{display:none}
+  /* ---------- selected work ---------- */
+  .case{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px clamp(32px,5vw,72px);align-items:center;margin-top:clamp(56px,7vw,96px)}
+  .case:nth-of-type(even) .case-fig{order:-1}
+  .case:nth-of-type(even){grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+  .case h3{font-size:clamp(25px,2.7vw,34px);font-weight:800;margin-top:14px}
+  .case p{margin-top:14px}
+  .case .name{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;font-weight:600;font-size:16px}
+  .figs{display:flex;flex-wrap:wrap;gap:16px 30px;margin-top:22px}
+  .figs div{font-size:15px;line-height:1.35;color:var(--slate);max-width:19ch}
+  @media (min-width:961px){.figs{flex-wrap:nowrap;gap:24px}}
+  .figs b{display:block;font:800 30px/1.1 var(--display);letter-spacing:-.02em;color:var(--ink)}
+  .more{display:inline-flex;align-items:center;min-height:44px;margin-top:16px;padding:0;border:0;background:none;color:var(--accent);font-weight:600;font-size:16px;cursor:pointer;
+    text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+  .more:hover{text-decoration-thickness:4px}
+  .case-pic{position:relative;background:var(--tint);border-radius:10px;padding:clamp(20px,4vw,52px) clamp(20px,4vw,52px) 0;overflow:hidden}
+  .case-pic .win{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top;border-radius:7px 7px 0 0;box-shadow:0 14px 36px rgba(5,9,32,.35)}
+  .case-pic.phone .win{width:88%}
+  .case-pic .mob{position:absolute;height:auto;right:clamp(14px,3vw,34px);bottom:0;width:25%;aspect-ratio:9/15.3;object-fit:cover;object-position:top;border-radius:12px 12px 0 0;border:5px solid #11141C;border-bottom:0;box-shadow:0 10px 30px rgba(5,9,32,.45)}
+  .pic-note{margin-top:10px;font-size:14px;color:var(--slate)}
 
-  /* ---------- filters ---------- */
-  .filters{
-    display:flex;gap:8px;flex-wrap:wrap;align-items:center;
-    margin:52px 0 22px;
-  }
-  .filters .flabel{font-family:"IBM Plex Mono",monospace;font-size:12px;
-    letter-spacing:.12em;text-transform:uppercase;color:var(--slate);margin-right:8px}
-  .fbtn{
-    font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.06em;
-    text-transform:uppercase;
-    padding:7px 14px;border-radius:0;border:1px solid var(--line);
-    background:transparent;color:var(--ink);cursor:pointer;
-  }
-  .fbtn:hover{border-color:var(--accent);color:var(--accent)}
-  .fbtn[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
-  .fbtn .cnt{color:var(--slate)}
-  .fbtn[aria-pressed="true"] .cnt{color:var(--paper);opacity:.7}
+  .also{margin-top:clamp(64px,8vw,104px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px}
+  .also article{border-top:3px solid var(--ink);padding-top:18px;display:flex;flex-direction:column;align-items:flex-start}
+  .also h3{font-size:22px;font-weight:700}
+  .also p{margin-top:10px;font-size:16px;color:var(--slate)}
+  .also .more{margin-top:auto;padding-top:12px}
 
-  .fbtn:focus-visible,a:focus-visible,button:focus-visible{
-    outline:2px solid var(--accent);outline-offset:2px;
-  }
-  .badge{
-    display:inline-flex;align-items:center;gap:6px;
-    font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.08em;
-    text-transform:uppercase;padding:4px 9px;border-radius:0;
-  }
+  /* ---------- leading the team ---------- */
+  .team{background:var(--night);color:#fff}
+  .team .intro{color:#C4CBDD}
+  .flow{list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:52px;position:relative}
+  .flow::before{content:"";position:absolute;left:14px;right:calc(20% - 28px);top:12px;height:4px;background:#4A67E8}
+  .flow li{position:relative;padding:44px 20px 0 0;font-size:16px;line-height:1.45;color:#C4CBDD}
+  .flow li::before{content:"";position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:#4A67E8;border:6px solid var(--night)}
+  .flow li.mine::before{background:var(--sun)}
+  .flow b{display:block;color:#fff;font:700 19px/1.25 var(--display)}
+  .flow-key{margin-top:26px;font-size:15px;color:#C4CBDD}
+  .flow-key::before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--sun);margin-right:9px}
+  .team-notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px;margin-top:56px}
+  .team-notes h3{font-size:21px;font-weight:700}
+  .team-notes p{margin-top:9px;font-size:16px;color:#C4CBDD}
+  .team .more{color:var(--sun)}
+
+  /* ---------- after hours ---------- */
+  .play{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:34px 24px;margin-top:44px}
+  .tile{grid-column:span 2;display:flex;flex-direction:column;border:0;background:none;color:inherit;text-align:left;cursor:pointer}
+  .tile.big{grid-column:span 6;display:grid;grid-template-columns:minmax(0,2.1fr) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:center}
+  .tile .pic{display:block;overflow:hidden;border-radius:10px;background:#11141C;aspect-ratio:16/10}
+  .tile.big .pic{aspect-ratio:16/9}
+  .tile img{display:block;width:100%;height:100%;object-fit:cover;object-position:var(--at,center);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+  .tile:hover img{transform:scale(1.035)}
+  .tile b{display:block;font:700 21px/1.2 var(--display);margin-top:15px}
+  .tile.big b{font-size:clamp(28px,3.2vw,40px);font-weight:800;letter-spacing:-.02em;margin:0}
+  .tile .txt{color:var(--slate);font-size:16px;line-height:1.5;display:block;margin-top:6px}
+  .tile.big .txt{font-size:17px;margin-top:12px}
+  .tile:hover b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+
+  /* ---------- badges, chips, media (shared with the console) ---------- */
+  .badge{display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:600;line-height:1;padding:6px 10px;border-radius:4px}
   .badge.live{background:var(--ok-soft);color:var(--ok)}
   .badge.build{background:var(--build-soft);color:var(--build-ink)}
-  .badge.design{background:var(--design-soft);color:var(--design-ink)}
-  .badge .bdot{width:6px;height:6px;border-radius:50%;background:currentColor}
-  .cat{font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--slate);
-    text-transform:uppercase;letter-spacing:.1em}
-  .chip{
-    font-family:"IBM Plex Mono",monospace;font-size:11.5px;color:var(--slate);
-    border:1px solid var(--line);border-radius:0;padding:3px 8px;background:transparent;
-  }
-
-  /* ---------- detail dialog ---------- */
-  dialog{
-    border:1px solid var(--line);border-top:3px solid var(--rule);border-radius:0;padding:0;
-    width:min(880px,calc(100vw - 32px));
-    max-height:calc(100vh - 48px);
-    margin:auto; /* the * reset above zeroes the modal's centering margin */
-    background:var(--panel);color:var(--ink);
-  }
-  dialog::backdrop{background:rgba(12,21,32,.55);backdrop-filter:blur(2px)}
-  .d-inner{padding:30px clamp(20px,4vw,40px) 36px;overflow-y:auto;max-height:calc(100vh - 48px)}
-  .d-head{display:flex;justify-content:space-between;gap:14px;align-items:flex-start}
-  .d-head h2{font-family:"Archivo",sans-serif;font-weight:800;font-size:clamp(24px,3.4vw,32px);letter-spacing:-.015em}
-  .d-meta{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--slate);
-    text-transform:uppercase;letter-spacing:.1em;margin:8px 0 4px;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
-  .d-close{
-    border:1px solid var(--line);background:var(--paper);border-radius:0;
-    font-family:"IBM Plex Mono",monospace;font-size:12px;padding:8px 12px;cursor:pointer;flex-shrink:0;
-  }
-  .d-close:hover{border-color:var(--accent);color:var(--accent)}
-  .d-summary{margin-top:14px;max-width:64ch}
-  .d-section{margin-top:26px}
-  .d-section > .sec-label{
-    font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.14em;
-    text-transform:uppercase;color:var(--slate);margin-bottom:10px;
-  }
-  .impact li{margin:6px 0 6px 18px}
-  .impact li::marker{color:var(--accent)}
-  .d-chips{display:flex;flex-wrap:wrap;gap:6px}
-  .media-grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
-  .shot{border:1px solid var(--line);border-radius:0;overflow:hidden;background:var(--paper)}
+  .badge.design,.badge.done{background:var(--design-soft);color:var(--design-ink)}
+  .badge .bdot{width:7px;height:7px;border-radius:50%;background:currentColor}
+  .chip{font-size:14px;color:var(--slate);border:1px solid var(--line);border-radius:4px;padding:3px 9px}
+  .d-chips{display:flex;flex-wrap:wrap;gap:7px}
+  .impact li{margin:8px 0 8px 18px}
+  .media-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+  .shot{border:1px solid var(--line);border-radius:6px;overflow:hidden}
   .shot img,.shot video{display:block;width:100%;height:auto}
-  .shot figcaption{font-family:"IBM Plex Mono",monospace;font-size:11.5px;color:var(--slate);padding:8px 10px;border-top:1px solid var(--line)}
-  .shot.placeholder .ph{
-    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
-    min-height:150px;border:2px dashed var(--line);border-radius:0;margin:8px;
-    color:var(--slate);font-family:"IBM Plex Mono",monospace;font-size:12px;text-align:center;padding:12px;
-  }
-  .shot.placeholder .ph .big{font-size:20px}
-  pre.codeblock{
-    background:var(--terminal);color:var(--terminal-ink);border-radius:0;overflow:auto;
-    font-size:13px;line-height:1.5;
-  }
-  pre.codeblock code{font-family:"IBM Plex Mono",monospace;padding:16px 18px;display:block;background:transparent}
-  /* atom-one-dark's #5c6370 comments are under 3:1 on the terminal; lift them to AA. */
-  pre.codeblock .hljs-comment,pre.codeblock .hljs-quote{color:#7f8794}
-  .code-label{font-family:"IBM Plex Mono",monospace;font-size:11.5px;color:var(--slate);margin-bottom:8px}
-  .d-links{display:flex;gap:14px;flex-wrap:wrap;font-size:14px}
+  .shot figcaption{font-size:14px;line-height:1.4;color:var(--slate);padding:9px 12px;border-top:1px solid var(--line)}
+  .shot.placeholder .ph{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:150px;color:var(--slate);font-size:14px;text-align:center;padding:12px}
+  pre.codeblock{background:#070910;color:var(--terminal-ink);border:1px solid var(--line);border-radius:6px;overflow:auto;font-size:13.5px;line-height:1.55}
+  pre.codeblock code{font-family:var(--mono);padding:16px 18px;display:block;background:transparent}
+  pre.codeblock .hljs-comment,pre.codeblock .hljs-quote{color:#8a92a3}
+  .code-label{font-size:14px;color:var(--slate);margin-bottom:8px}
+  .d-links{display:flex;gap:16px;flex-wrap:wrap}
 
-  /* ---------- motion layer ----------
-     Vanilla ports of React Bits (DotGrid, DecryptedText, CountUp) and
-     Aceternity UI (GlowingEffect, CardSpotlight), tinted with the page
-     tokens instead of their stock purple/rainbow. Wired up at the end
-     of the script; everything degrades to the static page. */
-  .hero{position:relative;isolation:isolate}
-  .dotgrid{
-    position:absolute;z-index:-1;top:0;bottom:0;left:50%;
-    width:100vw;height:100%;transform:translateX(-50%);
-    pointer-events:none;
-    -webkit-mask-image:radial-gradient(ellipse 75% 85% at 78% 38%,#000 25%,transparent 78%);
-            mask-image:radial-gradient(ellipse 75% 85% at 78% 38%,#000 25%,transparent 78%);
-  }
-  body{overflow-x:clip}
-  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
-  .decrypt .enc{color:var(--slate);opacity:.55}
-  .metric .num{font-variant-numeric:tabular-nums}
-
-  /* ---------- mission control (projects) ----------
-     One console instead of a long card grid: a rail of projects on the
-     left, the selected one on the "screen" at right. The console is
-     always dark (a monitor on the page), so the dark tokens are set
-     locally and every reused component (badges, chips, code) follows.
-     The one loud moment: switching projects is a channel change. */
+  /* ---------- the console: every project, one screen ----------
+     Always dark (a monitor on the page), so the dark tokens are set locally.
+     Switching projects is a channel change. */
+  .archive{background:var(--panel)}
   .mc{
-    --paper:#121310;--panel:#1A1B16;--ink:#EBE9DD;--slate:#A09E8F;--line:#34352C;--rule:#EBE9DD;
-    --accent:#7FA1F2;--accent-soft:#1D2436;--ok:#4CB98A;--ok-soft:#17281F;
-    --build:#D9A63E;--build-soft:#2C2412;--build-ink:#E8BC5E;--design:#8E9186;--design-soft:#24251F;--design-ink:#B4B6AB;
-    --sig:var(--accent);
-    position:relative;margin:56px 0 72px;color:var(--ink);
-    background:#0C0D0A;border:1px solid #2A2C25;border-top:3px solid var(--sig);
-    box-shadow:0 30px 80px -30px color-mix(in srgb,var(--sig) 45%,transparent),0 18px 40px rgba(0,0,0,.35);
-    transition:border-color .5s ease,box-shadow .6s ease;
-    scroll-margin-top:84px;
-  }
+    --paper:#0D0F16;--panel:#171A24;--ink:#EEF0F5;--slate:#A3A9B8;--line:#2B3040;
+    --accent:#8FA9FF;--ok:#56C596;--ok-soft:#14291F;--build:#EDB33E;--build-soft:#2D2513;--build-ink:#EDC25C;
+    --design:#8E94A3;--design-soft:#222633;--design-ink:#B4BAC8;--sig:var(--accent);
+    position:relative;margin-top:40px;color:var(--ink);background:#0B0D14;border-radius:12px;overflow:hidden;
+    box-shadow:0 24px 60px -20px var(--shadow)}
   .mc[data-status="live"]{--sig:var(--ok)}
   .mc[data-status="build"]{--sig:var(--build)}
-  .mc-head{
-    display:flex;align-items:center;gap:16px;flex-wrap:wrap;
-    padding:12px 16px;border-bottom:1px solid #2A2C25;
-  }
-  .mc .filters{margin:0;gap:6px}
-  .mc .fbtn{border-color:#34352C;padding:6px 12px}
-  .mc .fpill{background:var(--ink)}
-  .mc .fbtn[aria-pressed="true"]{color:#0C0D0A}
-  .mc .fbtn[aria-pressed="true"] .cnt{color:#0C0D0A}
-  .mc-hint{margin-left:auto;font-family:"IBM Plex Mono",monospace;font-size:11.5px;color:#8F8D7E}
-  .mc-hint kbd{font:inherit;padding:0 5px;border:1px solid #4A4B40;margin:0 2px}
-  .mc-body{
-    display:grid;grid-template-columns:280px minmax(0,1fr);
-    height:clamp(560px,calc(100vh - 160px),880px);
-  }
-
-  /* rail */
-  .mc-list{position:relative;overflow-y:auto;border-right:1px solid #2A2C25;padding:6px 0 12px;
-    scrollbar-width:thin;scrollbar-color:#34352C transparent}
-  .mc-group{font-family:"IBM Plex Mono",monospace;font-size:11px;color:#8F8D7E;
-    padding:14px 18px 6px;letter-spacing:.04em}
-  .mc-item{
-    position:relative;z-index:1;display:grid;grid-template-columns:12px minmax(0,1fr);gap:10px;align-items:center;
-    width:100%;padding:9px 18px;background:none;border:0;color:#B9B7A8;text-align:left;cursor:pointer;
-    font:500 14.5px/1.3 "Archivo",sans-serif;transition:color .2s ease;
-  }
-  .mc-item:hover{color:#fff}
-  .mc-item[aria-current="true"]{color:#fff}
-  .mc-item:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
-  .mc-item .led{width:7px;height:7px;border-radius:50%;background:#55574B}
-  .mc-item .led.live{background:var(--ok);box-shadow:0 0 6px var(--ok)}
-  .mc-item .led.build{background:var(--build);box-shadow:0 0 6px var(--build)}
-  .mc-item .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .mc-beam{
-    position:absolute;left:0;right:0;top:0;height:0;pointer-events:none;
-    background:linear-gradient(90deg,color-mix(in srgb,var(--sig) 26%,transparent),color-mix(in srgb,var(--sig) 6%,transparent) 70%,transparent);
-    border-left:3px solid var(--sig);
-    box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--sig) 18%,transparent),-6px 0 22px -4px var(--sig);
-    transition:transform .42s cubic-bezier(.2,.9,.2,1),height .42s cubic-bezier(.2,.9,.2,1),border-color .5s ease;
-  }
-
-  /* screen */
-  .mc-screen{position:relative;display:flex;flex-direction:column;min-width:0;min-height:0;overflow:hidden;
-    background:radial-gradient(120% 90% at 70% 0%,color-mix(in srgb,var(--sig) 9%,#121310),#121310 60%);
-    transition:background .6s ease}
-  .mc-screen::before{ /* glass: fine scanlines + a vignette, always on, very faint */
-    content:"";position:absolute;inset:0;z-index:2;pointer-events:none;
-    background:repeating-linear-gradient(to bottom,rgba(255,255,255,.028) 0 1px,transparent 1px 3px),
-               radial-gradient(130% 100% at 50% 50%,transparent 60%,rgba(0,0,0,.45));
-  }
-  .mc-scan{ /* the channel-change sweep */
-    position:absolute;left:0;right:0;top:0;height:3px;z-index:3;pointer-events:none;opacity:0;
-    background:#fff;box-shadow:0 0 18px 4px var(--sig),0 0 60px 12px color-mix(in srgb,var(--sig) 50%,transparent);
-  }
-  .mc-view{position:relative;z-index:1;flex:1;overflow-y:auto;padding:30px clamp(20px,3.4vw,44px) 36px;
-    scrollbar-width:thin;scrollbar-color:#34352C transparent}
-  .mc-view h2{font-family:"Archivo",sans-serif;font-weight:800;font-size:clamp(30px,3.8vw,48px);
-    line-height:1.02;letter-spacing:-.025em;color:#fff;
-    text-shadow:0 0 28px color-mix(in srgb,var(--sig) 40%,transparent)}
-  .mc-view h2 .enc{color:var(--sig);opacity:.8}
-  .mc-meta{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin:14px 0 0;
-    font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--slate)}
-  .mc-tagline{margin-top:18px;font-size:clamp(17px,1.6vw,20px);line-height:1.45;color:#DAD8CB;max-width:58ch}
-  .mc-view .d-role{margin-top:12px;font-family:"IBM Plex Mono",monospace;font-size:13px;color:#DAD8CB;max-width:68ch}
-  .mc-view .d-role span{color:var(--sig);margin-right:8px;transition:color .5s ease}
-  .mc-view .d-summary{color:#B9B7A8;max-width:68ch}
-  .mc-view .d-section{margin-top:28px}
-  .mc-view .sec-label{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--sig);margin-bottom:10px;transition:color .5s ease}
-  .mc-view .impact li{color:#D3D1C4}
+  .mc-head{display:flex;align-items:center;gap:12px 16px;flex-wrap:wrap;padding:14px 18px;border-bottom:1px solid var(--line)}
+  .filters{position:relative;isolation:isolate;display:flex;gap:6px;flex-wrap:wrap}
+  .fbtn{min-height:40px;padding:0 14px;border-radius:6px;border:1px solid var(--line);background:none;color:var(--ink);cursor:pointer;font-size:15px;font-weight:500;transition:color .25s}
+  .fbtn:hover{border-color:var(--accent)}
+  .fbtn .cnt{color:var(--slate);margin-left:3px}
+  .fbtn[aria-pressed="true"],.fbtn[aria-pressed="true"] .cnt{color:#0B0D14}
+  .fpill{position:absolute;z-index:-1;left:0;top:0;background:var(--ink);border-radius:6px;pointer-events:none;
+    transition:transform .38s cubic-bezier(.2,.8,.2,1),width .38s cubic-bezier(.2,.8,.2,1),height .38s}
+  .mc-hint{margin-left:auto;font-size:14px;color:var(--slate)}
+  .mc-hint kbd{font:12px var(--mono);padding:1px 5px;border:1px solid #4A5166;border-radius:3px;margin:0 2px}
+  .mc-body{display:grid;grid-template-columns:300px minmax(0,1fr);height:clamp(560px,calc(100vh - 170px),860px)}
+  .mc-list{position:relative;overflow-y:auto;border-right:1px solid var(--line);padding:6px 0 12px;scrollbar-width:thin;scrollbar-color:#3A4055 transparent}
+  .mc-group{font-size:14px;color:var(--slate);padding:16px 20px 6px}
+  .mc-item{position:relative;z-index:1;display:grid;grid-template-columns:10px minmax(0,1fr);gap:12px;align-items:center;width:100%;min-height:40px;padding:6px 20px;background:none;border:0;
+    color:#C3C8D4;text-align:left;cursor:pointer;font:500 15.5px/1.3 "IBM Plex Sans",sans-serif;transition:color .2s}
+  .mc-item:hover,.mc-item[aria-current="true"]{color:#fff}
+  .mc-item:focus-visible{outline-offset:-3px;box-shadow:none}
+  .led{width:8px;height:8px;border-radius:50%;background:#6B7288}
+  .led.live{background:var(--ok)}.led.build{background:var(--build)}
+  .mc-beam{position:absolute;left:8px;right:8px;top:0;height:0;pointer-events:none;border-radius:6px;background:color-mix(in srgb,var(--sig) 24%,transparent);
+    transition:transform .42s cubic-bezier(.2,.9,.2,1),height .42s cubic-bezier(.2,.9,.2,1),background .5s}
+  .mc-screen{position:relative;display:flex;flex-direction:column;min-height:0;overflow:hidden;background:#10131D}
+  .mc-scan{position:absolute;left:0;right:0;top:0;height:3px;z-index:3;pointer-events:none;opacity:0;background:var(--sig)}
+  .mc-view{position:relative;z-index:1;flex:1;overflow-y:auto;padding:34px clamp(20px,3.6vw,48px) 40px;scrollbar-width:thin;scrollbar-color:#3A4055 transparent}
+  .mc-view h2{font-size:clamp(28px,3.4vw,42px);color:#fff}
+  .mc-view h2 .enc{color:var(--sig)}
+  .mc-meta{display:flex;gap:8px 16px;flex-wrap:wrap;align-items:center;margin-top:16px;font-size:15px;color:var(--slate)}
+  .mc-tagline{margin-top:20px;font-size:clamp(18px,1.7vw,21px);line-height:1.45;color:#fff;max-width:56ch}
+  .d-role{margin-top:14px;color:#D5D9E3;max-width:66ch}
+  .d-role span{color:var(--sig);font-weight:600;margin-right:6px}
+  .d-summary{margin-top:14px;color:#C3C8D4;max-width:66ch}
+  .d-section{margin-top:32px}
+  .sec-label{font:700 19px/1.3 var(--display);color:#fff;margin-bottom:10px}
+  .mc-view .impact{max-width:72ch}
+  .mc-view .impact li{color:#D5D9E3;font-size:16px}
   .mc-view .impact li::marker{color:var(--sig)}
-  .mc-view pre.codeblock{background:#080907;border:1px solid #2A2C25}
-  .mc-view .d-links a{color:var(--accent)}
-  .mc-foot{position:relative;z-index:1;display:flex;align-items:center;gap:10px;
-    padding:10px 16px;border-top:1px solid #2A2C25;background:#0C0D0A;
-    font-family:"IBM Plex Mono",monospace;font-size:12px;color:#8F8D7E}
+  .mc-foot{display:flex;align-items:center;gap:10px;padding:10px 18px;border-top:1px solid var(--line);background:#0B0D14;font-size:15px;color:var(--slate)}
   .mc-foot .pos{margin:0 auto}
-  .mc-step{border:1px solid #34352C;background:transparent;color:var(--ink);font:inherit;padding:6px 12px;cursor:pointer}
-  .mc-step:hover{border-color:var(--sig);color:#fff}
-  .mc-view.tuning .mc-in{animation:mc-in .5s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--d,0) * 45ms + 80ms)}
-  @keyframes mc-in{from{opacity:0;transform:translateY(8px);filter:blur(3px)}}
-  .mc-scan.go{animation:mc-scan .55s cubic-bezier(.5,0,.3,1)}
-  @keyframes mc-scan{0%{opacity:1;transform:translateY(0)}85%{opacity:1}100%{opacity:0;transform:translateY(var(--h,600px))}}
-  .mc-screen.flash{animation:mc-flash .45s ease-out}
-  @keyframes mc-flash{0%{filter:brightness(1.9) saturate(1.4)}30%{filter:brightness(.8)}100%{filter:none}}
+  .mc-step{min-height:40px;border:1px solid var(--line);border-radius:6px;background:none;color:var(--ink);padding:0 16px;cursor:pointer}
+  .mc-step:hover{border-color:var(--sig)}
+  .mc-view.tuning .mc-in{animation:mc-in .45s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--d,0)*40ms + 60ms)}
+  @keyframes mc-in{from{opacity:0;transform:translateY(8px)}}
+  .mc-scan.go{animation:mc-scan .5s cubic-bezier(.5,0,.3,1)}
+  @keyframes mc-scan{0%{opacity:1;transform:none}85%{opacity:1}100%{opacity:0;transform:translateY(var(--h,600px))}}
 
+  /* ---------- next up ---------- */
+  .next{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:32px clamp(32px,6vw,88px)}
+  .next dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 40px}
+  .next dt{font:700 20px/1.25 var(--display)}
+  .next dd{margin-top:7px;font-size:16px;color:var(--slate)}
+
+  /* ---------- search palette ---------- */
+  #kbar{width:min(620px,calc(100vw - 32px));margin:12vh auto auto;border:1px solid #3A4055;border-radius:10px;overflow:hidden;background:#0B0D14;color:#D3D6DF;font-size:15px}
+  #kbar::backdrop{background:rgba(8,11,24,.6)}
+  .kbar-input{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid #2B3040}
+  .kbar-prompt{display:none}
+  #kbar-q{flex:1;background:none;border:0;outline:0;box-shadow:none;color:#fff;font:inherit;font-size:18px}
+  #kbar-q::placeholder{color:#8E94A3}
+  #kbar kbd{font:12px var(--mono);border:1px solid #4A5166;border-radius:3px;padding:1px 5px;margin-right:3px}
+  .kbar-list{list-style:none;max-height:min(440px,55vh);overflow-y:auto;padding:6px 0}
+  .kbar-group{padding:12px 18px 4px;font-size:14px;color:#A3A9B8}
+  .kbar-item{display:grid;grid-template-columns:10px minmax(0,1fr) auto;gap:14px;align-items:center;padding:8px 18px;cursor:pointer}
+  .k-dot{width:8px;height:8px;border-radius:50%;background:#6B7288}
+  .k-dot.live{background:#56C596}.k-dot.build{background:#EDB33E}.k-dot.cmd{border-radius:1px;background:#8FA9FF}
+  .k-name,.k-sub{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .k-name{color:#fff;font-weight:500}
+  .k-sub,.k-meta{font-size:14px;color:#A3A9B8}
+  .kbar-item[aria-selected="true"]{background:#1F2B5C}
+  .kbar-empty{padding:18px;color:#A3A9B8}
+  .kbar-foot{display:flex;gap:16px;padding:10px 18px;border-top:1px solid #2B3040;color:#A3A9B8;font-size:14px}
+  #kbar-count{margin-left:auto}
+
+  footer{background:var(--field-deep);color:#fff}
+  footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px 32px;flex-wrap:wrap;padding-block:36px;font-size:16px}
+  footer b{font:800 22px var(--display)}
+  footer a{color:#fff;font-weight:600;text-underline-offset:4px}
+  footer .links{display:flex;flex-wrap:wrap;gap:8px 24px}
+  .print-sheet,.p-tag{display:none}
+
+  /* ---------- soft gradients ----------
+     Dawn in light mode, dusk in dark mode. --g-* are the only gradients. */
+  body{background:var(--g-page)}
+  header.top{background:color-mix(in srgb,var(--paper) 72%,transparent);-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);color:var(--ink);transition:translate .35s cubic-bezier(.2,.8,.2,1)}
+  header.top.away:not(:focus-within){translate:0 -110%}
+  .brand,.top-links a{color:var(--ink)}
+  .theme-toggle{border-color:color-mix(in srgb,var(--ink) 28%,transparent);color:var(--ink)}
+  .theme-toggle:hover{background:var(--ink);color:var(--paper)}
+  .progress{position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--g-btn);transform:scaleX(var(--read,0));transform-origin:left}
+  .hero{background:var(--g-hero);color:var(--ink);margin-top:-64px;padding-top:64px;position:relative;isolation:isolate}
+  .hero::before{content:"";position:absolute;z-index:-1;width:70vw;height:70vw;right:-18vw;top:-22vw;border-radius:50%;background:radial-gradient(closest-side,var(--glow),transparent);translate:0 calc(var(--hp,0)*180px)}
+  .hero::after{content:"";position:absolute;z-index:-1;left:0;right:0;bottom:0;height:45%;background:linear-gradient(transparent,var(--dawn))}
+  .who span,.lede{color:var(--slate)}
+  .btn{background:var(--g-btn);color:#fff;border:0}
+  .btn:hover{background:var(--ink);color:var(--paper)}
+  .btn.line,.btn.line:hover{border:2px solid color-mix(in srgb,var(--ink) 35%,transparent)}
+  .btn.line{color:var(--ink)}
+  .btn.line:hover{color:var(--paper);background:var(--ink)}
+  .cabinet{background:linear-gradient(160deg,#4A5A8C,#2C3761 60%,#27305A);box-shadow:inset 0 2px 0 #7384BA,inset -10px 0 0 rgba(20,26,58,.35),0 30px 60px -24px rgba(38,48,96,.55)}
+  .cabinet::before,.cabinet::after{background:#27305A}
+  .rack::after{background:linear-gradient(90deg,transparent,rgba(38,48,96,.28) 15% 85%,transparent)}
+  .unit{color:#1C2440;background:linear-gradient(#FFFDF9,#F1EEE8 82%,#DAD6D0)}
+  .plinth{color:#DDE4FA}
+  .power{background:#1D254A;border-color:#7384BA}
+  .numbers{border:0;background:linear-gradient(var(--dawn),transparent)}
+  .case{margin-top:28px;padding:clamp(24px,3.4vw,46px);border-radius:28px;background:var(--tint);box-shadow:0 24px 60px -34px var(--shadow)}
+  .case:first-child{margin-top:44px}
+  .case .figs div,.case .pic-note{color:color-mix(in srgb,var(--ink) 78%,transparent)}
+  .case-pic{background:none;padding:0;overflow:visible}
+  .case-pic .win{border-radius:12px;box-shadow:0 22px 50px -18px rgba(38,48,96,.45)}
+  .case-pic .mob{right:0;bottom:-18px;border:4px solid #2C3761;border-radius:16px}
+  .also article{border-top:0;padding:26px;border-radius:20px;background:var(--panel)}
+  .team{background:var(--g-team);color:#fff}
+  .team .intro,.flow li,.flow-key,.team-notes p{color:#E3EAFB}
+  .team .more{color:#FFD58A}
+  .flow::before{background:rgba(255,255,255,.28)}
+  .flow::after{content:"";position:absolute;left:14px;right:calc(20% - 28px);top:12px;height:4px;background:#FFD58A;transform:scaleX(var(--draw,1));transform-origin:left}
+  .flow li::before{z-index:1;border:0;width:20px;height:20px;left:4px;top:4px;background:#A9BEF5;scale:var(--pop,1)}
+  .flow li.mine::before,.flow-key::before{background:#FFD58A}
+  .tile .pic{border-radius:18px;background:var(--panel)}
+  .archive{background:var(--g-archive);overflow-x:clip}
+  .mc{background:linear-gradient(160deg,#2B3560,#1D2547);border-radius:22px;--line:#3C4775;--slate:#B4BEDD;--ink:#F1F4FC;--accent:#A9BEF5;--design-soft:#303A66}
+  .mc-screen{background:linear-gradient(170deg,#263059,#1B2242 70%)}
+  .mc-foot{background:none}
+  .fbtn[aria-pressed="true"],.fbtn[aria-pressed="true"] .cnt{color:#1D2547}
+  #kbar{background:#1D2547;border-color:#4A5688}
+  #kbar .kbar-input,#kbar .kbar-foot{border-color:#3C4775}
+  .kbar-item[aria-selected="true"]{background:#35427A}
+  footer{background:var(--g-team)}
+
+  /* Scroll effects. The script sets inline styles; without it (or with
+     reduced motion) the page is simply static. */
+  .stack .case{position:sticky;top:calc(76px + var(--n)*14px);margin-bottom:20vh;min-height:min(600px,calc(100vh - 136px));transform-origin:50% 0}
+  .stack .case:last-child{margin-bottom:0}
+  .motion .hero-copy>*{animation:rise .8s cubic-bezier(.2,.8,.2,1) backwards}
+  .motion .hero-copy>:nth-child(2){animation-delay:.08s}.motion .hero-copy>:nth-child(3){animation-delay:.16s}.motion .hero-copy>:nth-child(4){animation-delay:.24s}
+  .motion .unit{animation:slot .6s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--i)*55ms + .15s)}
+  @keyframes rise{from{opacity:0;transform:translateY(26px)}}
+  @keyframes slot{from{opacity:0;transform:translateX(60px)}}
+
+  @media (max-width:960px){
+    .hero .wrap{grid-template-columns:minmax(0,1fr)}
+    .hero-copy{padding-bottom:20px}
+    .rack{justify-self:center;max-width:600px}
+    .case,.case:nth-of-type(even){grid-template-columns:minmax(0,1fr)}
+    .case .case-fig{order:-1}
+    .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .also,.team-notes,.next{grid-template-columns:minmax(0,1fr)}
+    .tile{grid-column:span 3}
+    .tile.big{grid-template-columns:minmax(0,1fr);gap:16px}
+    .flow{grid-template-columns:minmax(0,1fr);gap:22px;margin-top:36px}
+    .flow::before{left:12px;top:14px;bottom:30px;right:auto;width:4px;height:auto}
+    .flow::after{left:12px;top:14px;bottom:30px;right:auto;width:4px;height:auto;transform:scaleY(var(--draw,1));transform-origin:top}
+    .flow li{padding:0 0 0 46px}
+  }
   @media (max-width:860px){
-    .mc{margin:40px -16px 56px;border-left:0;border-right:0}
+    .mc{margin-inline:calc(-1*max(24px,4vw));border-radius:0}
     .mc-hint{display:none}
     .mc-body{grid-template-columns:minmax(0,1fr);height:auto}
-    .mc-list{display:flex;gap:6px;overflow-x:auto;overflow-y:hidden;border-right:0;border-bottom:1px solid #2A2C25;
-      padding:10px 12px;scroll-snap-type:x proximity;scroll-padding-inline:12px;
-      -webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}
+    .mc-list{display:flex;gap:6px;overflow:auto hidden;border-right:0;border-bottom:1px solid var(--line);padding:10px 14px}
     #mc-items{display:contents}
     .mc-group,.mc-beam{display:none}
-    .mc-item{flex:0 0 auto;width:auto;max-width:220px;border:1px solid #34352C;padding:8px 12px;scroll-snap-align:start}
-    .mc-item[aria-current="true"]{border-color:var(--sig);background:color-mix(in srgb,var(--sig) 16%,transparent)}
-    .mc-view{overflow:visible;padding:24px 18px 28px}
+    .mc-item{flex:0 0 auto;width:auto;max-width:230px;min-height:44px;border:1px solid var(--line);border-radius:6px;padding:6px 14px}
+    .mc-item[aria-current="true"]{border-color:var(--sig);background:color-mix(in srgb,var(--sig) 20%,transparent)}
+    .mc-view{overflow:visible}
   }
-  @media (prefers-reduced-motion: reduce){
-    .mc-scan.go,.mc-screen.flash,.mc-view.tuning .mc-in{animation:none}
-    .mc-beam,.mc{transition:none}
-  }
-
-  /* ---------- console layer ----------
-     Hero status terminal (after Cult UI's TerminalAnimation), a sliding
-     filter indicator with cards that glide to their new spots, and a
-     "/" command palette (after Watermelon UI's CommandSearch). Vanilla,
-     wired up at the end of the script. */
-  .hero{display:grid;grid-template-columns:minmax(0,1fr);column-gap:48px;align-items:end}
-  .hero .metrics{grid-column:1/-1}
-  @media (min-width:980px){
-    .hero{grid-template-columns:minmax(0,1fr) 400px}
-    .hero h1{max-width:13ch}
-  }
-  .term{
-    margin-top:30px;background:var(--terminal);color:var(--terminal-ink);
-    border:1px solid var(--line);border-top:3px solid var(--rule);
-    box-shadow:0 18px 40px var(--shadow);
-    font-family:"IBM Plex Mono",monospace;font-size:12.5px;
-  }
-  .term-bar{display:flex;align-items:center;gap:6px;padding:8px 12px;border-bottom:1px solid #2A2C25}
-  .term-bar i{width:8px;height:8px;border-radius:50%;background:#3A3C33}
-  .term-bar span{margin-left:auto;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#8F8D7E}
-  .term-body{
-    margin:0;padding:14px 16px 16px;min-height:calc(1.65em * 9 + 30px);
-    font:inherit;line-height:1.65;white-space:pre;overflow:hidden;
-  }
-  .term-body .p{color:#A9BFF0}
-  .term-body .dim{color:#8F8D7E}
-  .term-body .up{color:#4CB98A}
-  .term-body .bld{color:#D9A63E}
-  .term-body .cur{display:inline-block;width:.6em;height:1.1em;vertical-align:-.2em;background:var(--terminal-ink);animation:blink 1.1s steps(1) infinite}
-  @keyframes blink{50%{opacity:0}}
-
-  .filters{position:relative;isolation:isolate}
-  .fpill{
-    position:absolute;z-index:-1;left:0;top:0;width:0;height:0;
-    background:var(--ink);pointer-events:none;
-    transition:transform .38s cubic-bezier(.2,.8,.2,1),width .38s cubic-bezier(.2,.8,.2,1),height .38s cubic-bezier(.2,.8,.2,1);
-  }
-  .filters.slide .fbtn[aria-pressed="true"]{background:transparent}
-  .fbtn{transition:color .25s ease}
-
-  .kbar-open kbd,#kbar kbd{
-    font:inherit;font-size:10.5px;padding:1px 5px;border:1px solid currentColor;opacity:.7;margin-left:2px;
-  }
-  #kbar{
-    width:min(620px,calc(100vw - 32px));margin:12vh auto auto;
-    background:var(--terminal);color:var(--terminal-ink);border-color:#2A2C25;border-top-color:#A9BFF0;
-    font-family:"IBM Plex Mono",monospace;font-size:13px;
-  }
-  .kbar-input{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid #2A2C25}
-  .kbar-prompt{color:#A9BFF0;font-weight:600}
-  #kbar-q{flex:1;min-width:0;background:transparent;border:0;outline:0;color:inherit;font:inherit;font-size:15px}
-  #kbar-q::placeholder{color:#6F6D60}
-  #kbar .kbar-input kbd{color:#8F8D7E}
-  .kbar-list{list-style:none;max-height:min(420px,55vh);overflow-y:auto;padding:6px 0}
-  .kbar-group{padding:10px 16px 4px;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#8F8D7E}
-  .kbar-item{
-    display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:10px;align-items:baseline;
-    padding:8px 16px;cursor:pointer;border-left:2px solid transparent;
-  }
-  .kbar-item .k-dot{width:7px;height:7px;border-radius:50%;background:#6F6D60;align-self:center}
-  .kbar-item .k-dot.live{background:#4CB98A}
-  .kbar-item .k-dot.build{background:#D9A63E}
-  .kbar-item .k-dot.cmd{border-radius:0;background:#A9BFF0;transform:rotate(45deg) scale(.8)}
-  .kbar-item .k-name{color:#EBE9DD;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .kbar-item .k-sub{display:block;color:#8F8D7E;font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .kbar-item .k-meta{color:#8F8D7E;font-size:11px;text-transform:uppercase;letter-spacing:.08em}
-  .kbar-item[aria-selected="true"]{background:#1E2019;border-left-color:#A9BFF0}
-  .kbar-item[aria-selected="true"] .k-name{color:#fff}
-  .kbar-empty{padding:18px 16px;color:#8F8D7E}
-  .kbar-foot{display:flex;gap:16px;padding:9px 16px;border-top:1px solid #2A2C25;color:#8F8D7E;font-size:11px}
-  .kbar-foot #kbar-count{margin-left:auto}
-  #kbar[open]{animation:kbar-in .16s ease-out}
-  @keyframes kbar-in{from{opacity:0;transform:translateY(-6px) scale(.985)}}
-  @media (max-width:640px){
+  @media (max-width:600px){
+    .top-links .sec{display:none}
+    .theme-toggle kbd{display:none}
+    .top-links{gap:10px}
+    header.top .wrap{padding-inline:16px}
+    .theme-toggle{padding:0 11px;min-height:44px}
+    .unit{padding-inline:22px;gap:10px}
+    .unit i{font-size:13px;max-width:13ch;line-height:1.2}
+    .tile{grid-column:span 6}
+    .next dl{grid-template-columns:minmax(0,1fr)}
     .kbar-foot span:not(#kbar-count){display:none}
-    .kbar-open kbd{display:none}
-    .top-links{gap:14px;flex-wrap:wrap}
-    .term{font-size:10.5px}
-    .term-body{padding:12px 12px 14px}
+    .cat-says{right:214px;max-width:132px}
+    .cat{right:14px;width:196px}
+    .cat .tail{display:none} /* it would cover the first label */
   }
-
-  /* ---------- footer ---------- */
-  footer{
-    background:var(--terminal);color:var(--terminal-ink);
-    padding:34px 0;margin-top:20px;
-  }
-  footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
-  footer .mono{font-size:12.5px;color:#8F8D7E}
-  footer a{color:#A9BFF0;text-decoration:none}
-  footer a:hover{text-decoration:underline}
-
-  @media (max-width:700px){
-    .metrics{grid-template-columns:repeat(2,1fr)}
-    .metric{border-right:none;padding-left:0}
-    .metric:not(:first-child){padding-left:0}
-  }
-  @media (max-width:640px){
-    .u-lcd{display:none}
-    .unit{grid-template-columns:22px minmax(0,1fr)}
-    .hero{padding-top:44px}
-  }
-  @media (prefers-reduced-motion: reduce){
+  @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
     *,*::before,*::after{animation:none !important;transition:none !important}
-    .roadmap-row{opacity:1;transform:none}
   }
   @media print{
-    /* Force the light palette on paper regardless of the on-screen theme. */
-    :root,:root[data-theme="dark"],:root:not([data-theme="light"]){
-      color-scheme:light;
-      --paper:#fff;--panel:#fff;--ink:#000;--slate:#444;--line:#bbb;--rule:#000;
-      --accent:#1a3f9c;--accent-soft:#fff;--shadow:none;
-      --ok:#1E6E52;--ok-soft:#fff;--build:#9a6a0e;--build-soft:#fff;--design:#555;--design-soft:#fff;--build-ink:#9a6a0e;--design-ink:#555;
-    }
+    *{opacity:1 !important;transform:none !important;translate:none !important;scale:none !important;clip-path:none !important}
+    :root,:root[data-theme="dark"],:root:not([data-theme="light"]){color-scheme:light;--paper:#fff;--ink:#000;--slate:#444;--line:#bbb;--accent:#1a3f9c}
     html,body{background:#fff !important;color:#000}
-    body{font-size:10.5pt;line-height:1.35}
+    body{font-size:10.5pt;line-height:1.38}
     .wrap{max-width:none;padding:0}
-    header.top{border-bottom:1px solid #000;background:#fff}
-    .top-inner{padding:6px 0}
-    /* hidden on paper */
-    .top-links,.theme-toggle,.filters,footer,dialog,.dotgrid,.term,
-    .board,.mc,.shot,.media-grid{display:none !important}
-    .hero{padding:14px 0 8px}
-    h1{font-size:24pt;max-width:none}
-    .hero p.lede{font-size:10.5pt;max-width:none;margin-top:6px}
-    .metrics{margin-top:14px;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));break-inside:avoid}
-    .metric{padding:8px 10px 8px 0}
-    .metric:not(:first-child){padding-left:10px}
-    .metric .num{font-size:15pt}
-    .metric .lbl{font-size:8.5pt}
-    /* district handout */
+    header.top,.rack,.cta,.work,.team,.after,.archive,footer,dialog{display:none !important}
+    .hero{background:none;color:#000;margin:0;padding:0}.hero::before,.hero::after{display:none}
+    .hero .wrap{display:block}
+    .hero-copy{padding:0 0 10px}
+    .who{font-size:12pt}.who span,.lede{color:#333}
+    h1{font-size:25pt;margin-top:8px}
+    .lede{font-size:11pt;max-width:none;margin-top:8px}
+    .metrics{grid-template-columns:repeat(4,1fr);gap:14px;padding-block:10px;border-top:1px solid #bbb}
+    .metric .num{font-size:17pt}.metric .lbl{font-size:9pt;margin-top:3px}
     .print-sheet{display:block;margin-top:14px}
-    .print-sheet .sec-label,.roadmap .board-head{
-      break-after:avoid;
-      font-family:"IBM Plex Mono",monospace;font-size:9pt;letter-spacing:.14em;
-      text-transform:uppercase;color:#444;margin:0 0 6px;border-bottom:1px solid #bbb;padding-bottom:4px;
-    }
-    .p-proj{padding:8px 0 9px;border-bottom:1px solid #ddd}
-    .p-proj:last-child{border-bottom:none}
-    .p-proj h2,.p-meta,.p-label{break-after:avoid}
+    .print-sheet>h2,.next h2{font-size:15pt;border-bottom:1.5pt solid #000;padding-bottom:4px;break-after:avoid}
+    .brief .p-full{display:none}.brief .p-tag{display:block}
+    .brief .p-proj{padding:6px 0;break-inside:avoid}.brief .p-proj h3{font-size:11.5pt}.brief .p-meta{margin:0}
+    .p-proj{padding:10px 0;border-bottom:1px solid #ccc}
+    .p-proj h3{font-size:13pt;break-after:avoid}
+    .p-meta,.p-stack{color:#444;font-size:9.5pt;margin:2px 0 5px}
+    .p-label{font-weight:700;font-size:9.5pt;margin:6px 0 2px;break-after:avoid}
+    .p-proj ul{margin-left:16px}
     .p-proj li,.p-summary{break-inside:avoid}
-    .p-proj h2{font-family:"Archivo",sans-serif;font-size:15pt;letter-spacing:-.01em;margin:0 0 2px}
-    .p-meta{font-family:"IBM Plex Mono",monospace;font-size:9pt;text-transform:uppercase;letter-spacing:.08em;color:#444;margin:0 0 6px}
-    .p-summary{margin:0 0 6px}
-    .p-stack{font-family:"IBM Plex Mono",monospace;font-size:9.5pt;color:#333;margin:0 0 6px}
-    .p-label{font-family:"IBM Plex Mono",monospace;font-size:8.5pt;letter-spacing:.12em;text-transform:uppercase;color:#444;margin:6px 0 2px}
-    .p-proj ul{margin:0 0 0 18px}
-    .p-proj li{margin:1px 0}
-    .roadmap{margin:12px 0 0}
-    .roadmap .board-panel{border:none}
-    .roadmap-row{padding:5px 0;border-bottom:1px dotted #bbb;opacity:1;transform:none;animation:none}
-    .roadmap-row .rnote{color:#333;font-size:10pt}
-    a{color:inherit;text-decoration:none}
+    .next{display:block;padding:14px 0 0}
+    .next dl{gap:10px 24px;margin-top:8px}
+    .next dt{font-size:11pt}.next dd{font-size:9.5pt;margin:0;color:#333}
+    .next .intro{display:none}
   }
 </style>
 </head>
 <body>
 <header class="top">
   <div class="wrap top-inner">
-    <div class="brand">
-      <span class="name">Jason Camp</span>
-    </div>
-    <nav class="top-links mono">
-      <a href="#systems">System board</a>
-      <a href="#projects">Projects</a>
-      <a href="https://github.com/JasonCamp311" target="_blank" rel="noopener">GitHub ↗</a>
-      <button id="kbar-open" class="theme-toggle kbar-open" type="button" aria-haspopup="dialog" aria-keyshortcuts="/ Control+K">
-        Search <kbd>/</kbd>
-      </button>
-      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle dark mode" aria-pressed="false">
-        <span class="tt-label">Dark</span>
-      </button>
+    <a class="brand" href="#top">Jason Camp</a>
+    <nav class="top-links" aria-label="Main">
+      <a class="sec" href="#work">Work</a>
+      <a class="sec" href="#team">Leadership</a>
+      <a class="sec" href="#after" id="nav-after">After hours</a>
+      <a class="sec" href="#projects">All projects</a>
+      <button id="kbar-open" class="theme-toggle" type="button" aria-haspopup="dialog" aria-keyshortcuts="/ Control+K">Search<kbd>/</kbd></button>
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false"><span class="tt-label">Dark</span></button>
     </nav>
   </div>
+  <span class="progress" aria-hidden="true"></span>
 </header>
 
-<main class="wrap">
+<main id="top">
   <section class="hero">
-    <canvas class="dotgrid" aria-hidden="true"></canvas>
-    <div class="hero-copy">
-      <p class="eyebrow"><b>Jason Camp</b> · AI Engineer, Lead Developer · Acture Solutions</p>
-      <h1>Systems that ship <span class="accent" id="decrypt">and stay running.</span></h1>
-      <p class="lede">
-        I build and operate production software and infrastructure for a K-12 school district,
-        and I lead the district's small development team: I scope the work, write the backlog,
-        review and merge every pull request, and handle the deploys. After hours I run self-hosted
-        AI and media infrastructure. Everything below is real; each project says what my role was,
-        and the status badges show what is in production.
-      </p>
+    <div class="wrap">
+      <div class="hero-copy">
+        <p class="who">Jason Camp<span>AI Engineer and Lead Developer, Acture Solutions</span></p>
+        <h1>Systems that ship and stay running.</h1>
+        <p class="lede">I build and run the software a K-12 school district works on every day, and I lead the small team that builds it with me.</p>
+        <div class="cta">
+          <a class="btn" href="#work">See the work</a>
+          <button class="btn line" id="print-btn" type="button">Print a summary</button>
+        </div>
+      </div>
+      <div class="rack on" id="rack">
+        <button class="cat" id="cat" type="button" aria-label="Newton the cat, asleep on the rack">
+          <svg viewBox="0 0 210 124" aria-hidden="true">
+            <path class="tail" d="M30 104C4 110-6 132 2 158c3 9 15 7 14-3-2-16 4-26 26-28z" fill="#59606F"/>
+            <path d="M22 124C8 74 46 42 96 44c34 1 62 20 74 46 7 16 6 28 2 34z" fill="#727A8B"/>
+            <path d="M22 124C14 96 22 74 38 61c-4 24 6 48 30 63z" fill="#59606F"/>
+            <path d="M60 60c8 7 10 15 8 24M80 50c9 8 12 17 10 27" stroke="#59606F" stroke-width="5" stroke-linecap="round" fill="none"/>
+            <path d="M118 46 116 12q1-5 6-2l21 18zM196 48l3-35q-1-5-6-2l-22 17z" fill="#727A8B"/>
+            <path d="M123 38l-1-17 14 12zM191 39l2-17-14 11z" fill="#E7A9A6"/>
+            <path d="M157 24c28 0 46 17 46 41 0 26-19 41-46 41s-46-15-46-41c0-24 18-41 46-41z" fill="#828A9B"/>
+            <path d="M150 27l2 14M160 26v16M170 28l-3 13" stroke="#59606F" stroke-width="4" stroke-linecap="round"/>
+            <path d="M157 62c5 0 8 6 13 9 11 6 9 25-13 30-22-5-24-24-13-30 5-3 8-9 13-9z" fill="#fff"/>
+            <path d="M130 124c0-16 10-24 27-24s28 8 28 24z" fill="#fff"/>
+            <g class="eyes-shut" fill="none" stroke="#11141C" stroke-width="3" stroke-linecap="round"><path d="M126 63q8 7 16 0M172 63q8 7 16 0"/></g>
+            <g class="eyes-open"><ellipse cx="134" cy="62" rx="9" ry="9" fill="#FFCF33"/><ellipse cx="180" cy="62" rx="9" ry="9" fill="#FFCF33"/><ellipse cx="134" cy="62" rx="3" ry="7.5" fill="#11141C"/><ellipse cx="180" cy="62" rx="3" ry="7.5" fill="#11141C"/></g>
+            <path d="M151 73h12l-6 7z" fill="#D98682"/>
+            <path d="M157 80v4q-5 7-11 3M157 84q5 7 11 3" stroke="#11141C" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+            <path d="M138 80l-30-5M138 87l-29 5M176 80l30-5M176 87l29 5" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>
+            <rect x="96" y="108" width="44" height="17" rx="8.5" fill="#fff"/><rect x="150" y="108" width="44" height="17" rx="8.5" fill="#fff"/>
+          </svg>
+        </button>
+        <div class="cat-says" id="cat-says" role="status"></div>
+        <div class="cabinet">
+          <div id="board"></div>
+          <div class="plinth"><span id="rack-note"></span>
+            <button class="power" id="power" type="button" aria-label="Rack power" aria-pressed="true"></button></div>
+        </div>
+      </div>
     </div>
-    <!-- Typed out from BOARD on load; the system board below carries the same facts for screen readers. -->
-    <div class="term" id="term" aria-hidden="true">
-      <div class="term-bar"><i></i><i></i><i></i><span>status</span></div>
-      <pre class="term-body" id="term-body"></pre>
-    </div>
-    <div class="metrics" id="metrics"></div>
   </section>
 
-  <section class="board" id="systems" aria-label="System status board">
-    <div class="board-head">
-      <span>System board</span>
-      <span id="board-count"></span>
+  <section class="numbers" aria-label="Key numbers"><div class="wrap metrics" id="metrics"></div></section>
+
+  <section class="band work" id="work"><div class="wrap">
+    <h2>Selected work</h2>
+    <p class="intro">Three projects, and what each one replaced or made possible.</p>
+    <div id="cases"></div>
+    <div class="also" id="also"></div>
+  </div></section>
+
+  <section class="band team" id="team"><div class="wrap">
+    <h2>I lead the team that ships it</h2>
+    <p class="intro">In late September I brought two colleagues from the tech office on as developers. Both were new to Git. Since then, every change has followed the same path.</p>
+    <ol class="flow">
+      <li class="mine"><b>Issue</b>I scope the work and write the backlog.</li>
+      <li><b>Branch</b>A developer builds one change at a time.</li>
+      <li><b>Pull request</b>Automated tests and security checks run.</li>
+      <li class="mine"><b>Review</b>Nothing merges without my approval.</li>
+      <li class="mine"><b>Deploy</b>I run every production release.</li>
+    </ol>
+    <p class="flow-key">Steps I own</p>
+    <div class="team-notes">
+      <article><h3>AI-assisted, with guardrails</h3><p>Most of our code is written with AI agents. I wrote the 124 engineering rules they and we follow, and tooling that stops an agent before it breaks a critical one.</p><button class="more" data-open="standards">Read about the standards</button></article>
+      <article><h3>Student privacy comes first</h3><p>When a scanning app turned out to carry student work, I moved it off the cloud and onto our own server before launch, and re-planned the team's work the same day.</p><button class="more" data-open="scan-station">Read about the scan station</button></article>
+      <article><h3>People who grow</h3><p>Both developers learned the workflow on real issues. They now build features, write security reviews, and run classroom tests, and I review the results.</p><button class="more" data-open="dev-team">Read about the team</button></article>
     </div>
-    <div class="board-panel" id="board"></div>
-  </section>
+  </div></section>
+
+  <section class="band after" id="after"><div class="wrap">
+    <h2>After hours, I build for fun</h2>
+    <p class="intro">Side projects are where I try ideas first. Some stay toys. Some teach me what I bring back to work.</p>
+    <div class="play" id="play"></div>
+  </div></section>
+
+  <section class="band archive" id="projects-band"><div class="wrap">
+    <h2>Every project</h2>
+    <p class="intro" id="board-count"></p>
+    <div class="mc" id="projects">
+      <div class="mc-head">
+        <div class="filters" id="filters" role="group" aria-label="Filter projects"></div>
+        <span class="mc-hint" aria-hidden="true"><kbd>↑</kbd><kbd>↓</kbd> browse <kbd>/</kbd> search</span>
+      </div>
+      <div class="mc-body">
+        <nav class="mc-list" id="mc-list" aria-label="Project list">
+          <span class="mc-beam" id="mc-beam" aria-hidden="true"></span>
+          <div id="mc-items"></div>
+        </nav>
+        <article class="mc-screen" id="mc-screen">
+          <span class="mc-scan" id="mc-scan" aria-hidden="true"></span>
+          <div class="mc-view" id="mc-view" tabindex="0" aria-label="Project details"></div>
+          <div class="mc-foot">
+            <button class="mc-step" id="mc-prev" type="button" aria-label="Previous project">Previous</button>
+            <span class="pos" id="mc-pos"></span>
+            <button class="mc-step" id="mc-next" type="button" aria-label="Next project">Next</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div></section>
 
   <!-- District handout: rendered from PROJECTS, shown only when printing. -->
-  <section class="print-sheet" id="print-sheet" aria-hidden="true"></section>
+  <section class="print-sheet" id="print-sheet"></section>
 
-  <section class="roadmap" id="roadmap" aria-label="Proposed next">
-    <div class="board-head">
-      <span>Proposed next</span>
-    </div>
-    <div class="board-panel" id="roadmap-list"></div>
-  </section>
-
-  <section class="mc" id="projects" aria-label="Projects">
-    <div class="mc-head">
-      <div class="filters" id="filters" role="group" aria-label="Filter projects"></div>
-      <span class="mc-hint" aria-hidden="true"><kbd>↑</kbd><kbd>↓</kbd> browse, <kbd>/</kbd> search</span>
-    </div>
-    <div class="mc-body">
-      <nav class="mc-list" id="mc-list" aria-label="Project list">
-        <span class="mc-beam" id="mc-beam" aria-hidden="true"></span>
-        <div id="mc-items"></div>
-      </nav>
-      <article class="mc-screen" id="mc-screen">
-        <span class="mc-scan" id="mc-scan" aria-hidden="true"></span>
-        <div class="mc-view" id="mc-view" tabindex="-1" aria-live="polite"></div>
-        <div class="mc-foot">
-          <button class="mc-step" id="mc-prev" type="button" aria-label="Previous project">◂ prev</button>
-          <span class="pos" id="mc-pos"></span>
-          <button class="mc-step" id="mc-next" type="button" aria-label="Next project">next ▸</button>
-        </div>
-      </article>
-    </div>
-  </section>
+  <section class="band" id="roadmap"><div class="wrap next">
+    <div><h2>What's next</h2><p class="intro">Proposed or under way for the district.</p></div>
+    <dl id="roadmap-list"></dl>
+  </div></section>
 </main>
 
 <dialog id="kbar" aria-label="Search projects and commands">
   <div class="kbar-input">
-    <span class="kbar-prompt" aria-hidden="true">&gt;</span>
-    <input id="kbar-q" type="text" autocomplete="off" spellcheck="false"
-      placeholder="Search projects, filters, sections…"
-      role="combobox" aria-expanded="true" aria-controls="kbar-list" aria-autocomplete="list">
+    <input id="kbar-q" type="text" autocomplete="off" spellcheck="false" placeholder="Search projects, tools, sections"
+      role="combobox" aria-label="Search" aria-expanded="true" aria-controls="kbar-list" aria-autocomplete="list">
     <kbd>esc</kbd>
   </div>
   <ul class="kbar-list" id="kbar-list" role="listbox" aria-label="Results"></ul>
   <div class="kbar-foot"><span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>enter</kbd> open</span><span id="kbar-count"></span></div>
 </dialog>
 
-<footer>
-  <div class="wrap">
-    <span class="mono">jason.camp / systems portfolio · last updated <span id="stamp"></span></span>
-    <span class="mono"><a href="https://github.com/JasonCamp311" target="_blank" rel="noopener">github.com/JasonCamp311</a></span>
-  </div>
-</footer>
+<footer><div class="wrap">
+  <b>Jason Camp</b>
+  <span>Updated <span id="stamp"></span></span>
+  <span class="links" id="contact"></span>
+</div></footer>
 
 <script>
 /* ================================================================
    EDIT BELOW THIS LINE TO UPDATE THE PORTFOLIO
    ================================================================ */
 
-const LAST_UPDATED = "2026-12-07";
+const LAST_UPDATED = "2026-12-28";
 
-/* Hero metrics strip. Keep numbers honest and current.
-   num may be a string, or a function of the project pool the board is
-   counting (all projects, or district-only under ?view=district). */
+/* Footer links. Add a LinkedIn line here when it is ready. */
+const CONTACT = [
+  { label: "jasoncamp311@gmail.com", href: "mailto:jasoncamp311@gmail.com" },
+  { label: "GitHub", href: "https://github.com/JasonCamp311" },
+];
+
+/* Headline numbers. Keep them honest and current. num may be a string, or a
+   function of the project pool (all projects, or district-only under
+   ?view=district). */
 const METRICS = [
-  { num: "50-75", lbl: "tickets / week processed" },
-  { num: "300",   lbl: "legacy tickets migrated" },
-  { num: "Retired", lbl: "SchoolDude license" },
-  { num: (pool) => String(pool.length), lbl: "systems built and operated" },
-  { num: "3-node",lbl: "TB5 inference cluster" },
-  { num: "153",   lbl: "team pull requests reviewed + merged" },
+  { num: (pool) => String(pool.filter(p => p.status === "live").length), lbl: "projects live today" },
+  { num: "50-75", lbl: "maintenance requests handled every week" },
+  { num: "153",   lbl: "team pull requests reviewed and merged since September" },
+  { num: "92",    lbl: "staff who have signed in to Teacher Studio" },
 ];
 
-/* System board rows. id must match a project id below. */
+/* The rack in the hero, top to bottom. id must match a project id below;
+   label is the plain-English name. Nine rows fit the hero well. */
 const BOARD = [
-  { id: "dev-team",     metric: "153 PRs reviewed" },
-  { id: "ticketing",    metric: "50-75 tickets/wk" },
-  { id: "registration", metric: "live for 2026-27 intake" },
-  { id: "app-gallery",  metric: "reviewed before publish" },
-  { id: "health-monitor", metric: "10 apps, 5 servers checked" },
-  { id: "business-assistant", metric: "pilot, 41 docs synced" },
-  { id: "live-poll",    metric: "on-prem, teacher sign-in" },
-  { id: "scan-station", metric: "server live, pilot setup" },
-  { id: "peer-tutoring", metric: "on-prem, student sign-in" },
-  { id: "video-library", metric: "clips + playlists" },
-  { id: "staff-offboarding", metric: "pilot, audited" },
-  { id: "distribution-groups", metric: "0 students on staff lists" },
-  { id: "discord-bot",  metric: "always-on service" },
-  { id: "personal-assistant", metric: "daily use" },
-  { id: "media-sharing", metric: "invite-only" },
-  { id: "jellyfin-push", metric: "unattended" },
-  { id: "pickem-bench", metric: "6 models, graded weekly" },
-  { id: "homelab",      metric: "self-hosted" },
-  { id: "homelab-as-code", metric: "nightly drift check" },
-  { id: "adguard-dns",  metric: "2 resolvers, whole house" },
-  { id: "offline-library", metric: "~800 GB offline" },
-  { id: "cluster-relay", metric: "single way in" },
-  { id: "mac-cluster",  metric: "on-prem inference" },
+  { id: "ticketing",          label: "Maintenance tickets",  metric: "50-75 a week" },
+  { id: "app-gallery",        label: "Teacher Studio",       metric: "49 live apps" },
+  { id: "registration",       label: "Student registration", metric: "live for 2026-27" },
+  { id: "business-assistant", label: "Business office AI",   metric: "41 documents" },
+  { id: "live-poll",          label: "Classroom polls",      metric: "tested to 1,000 phones" },
+  { id: "health-monitor",     label: "Health monitor",       metric: "10 apps, 5 servers" },
+  { id: "staff-offboarding",  label: "Staff offboarding",    metric: "in pilot" },
+  { id: "scan-station",       label: "Student scanning",     metric: "first pilot" },
+  { id: "mac-cluster",        label: "On-prem AI cluster",   metric: "3 Mac minis" },
 ];
 
-/* "Proposed next" list, rendered between the system board and the project
-   grid (and on the printed handout). Keep each note to one or two sentences. */
+/* Selected work: the big case studies. id opens the full write-up;
+   tint is "mint", "apricot" or "sky". */
+const FEATURED = [
+  {
+    id: "ticketing",
+    title: "Replaced a paid product staff disliked with one we own",
+    text: "The district was paying for SchoolDude, and its data was trapped inside. I designed and built the replacement from scratch. It now handles every facilities request in the district, routed to the right technician automatically.",
+    figs: [["300", "old tickets carried over"], ["15 of 16", "findings fixed in the first security review"]],
+    img: "assets/ticketing-dashboard.jpg", alt: "Technician dashboard with work orders sorted into new, in progress and on hold",
+    phone: "assets/ticketing-mobile.jpg", tint: "mint",
+  },
+  {
+    id: "app-gallery",
+    title: "Gave teachers a safe place to publish what they build",
+    text: "Teachers were making their own classroom apps with nowhere safe to put them. In Teacher Studio every app is reviewed before it goes live, runs in isolation, and is re-checked every night. It has grown into the home for classroom video too.",
+    figs: [["49", "live apps"], ["24", "teachers publishing"], ["163", "classroom videos"]],
+    img: "assets/app-gallery-home.jpg", alt: "Teacher Studio gallery showing apps built by teachers",
+    note: "Shown with sample apps, before the September redesign.", tint: "apricot",
+  },
+  {
+    id: "mac-cluster",
+    title: "Put private AI to work on hardware we already had",
+    text: "I turned three Mac minis the district already owned into an AI cluster, so staff can use a capable assistant without district data leaving the building. The business office is now piloting its own version, which answers from their contracts and budget books and names its sources.",
+    figs: [["No", "per-question vendor fees"], ["1.8x", "faster on the larger model, split across two machines"]],
+    img: "assets/cluster-answer.jpg", alt: "Staff chat assistant answering a question from the on-site cluster", tint: "sky",
+  },
+];
+
+/* Three smaller stories under the case studies. */
+const ALSO = [
+  { id: "health-monitor", title: "One page that says what needs attention", text: "It checks 10 apps and 5 servers against our own standards. Early on it helped catch a certificate problem that would have caused a failure in January." },
+  { id: "staff-offboarding", title: "Offboarding without the paper trail", text: "The exit form used to walk from desk to desk. Now each department gets its steps at once, in an enforced order, with an audit log. Live with a pilot group." },
+  { id: "distribution-groups", title: "All-staff email that reaches all staff", text: "The old district list reached roughly one in ten people. I audited every mailbox and built lists that keep themselves current, with no students on them." },
+];
+
+/* After hours: the first one is shown large. at = which part of the image to keep. */
+const PLAY = [
+  { id: "newtone", img: "assets/newtone-room.jpg", at: "center", text: "A music studio I built for myself: patchable synths that compute every wave in code, a drum machine, a mixer, and lessons for a beginner like me. My cats, Fig and Newton, supervise." },
+  { id: "party-theater", img: "assets/party-theater.jpg", at: "center", text: "Movie night for friends in different cities. Pick a film in a 3D video store, then watch it in sync." },
+  { id: "recipe-book", img: "assets/recipe-book-home.jpg", at: "center", text: "My dad's cooking, kept for good, with a step-by-step cook mode and automatic timers." },
+  { id: "pickem-bench", img: "assets/pickem-bench-card.jpg", at: "top", text: "Six AI models picked NFL games for a season. An honest scoreboard found none beat the market." },
+  { id: "onewheel", img: "assets/onewheel-carve.jpg", at: "center", text: "A physics sandbox where the wipeouts come from real motor math." },
+  { id: "mcp-servers", img: "assets/art-mcp.svg", at: "center", text: "Seven small servers that let an AI assistant check on my home systems, safely." },
+  { id: "overnight-agents", img: "assets/art-overnight.svg", at: "center", text: "AI agents that write and review code while I sleep, and never merge it without me." },
+];
+
+/* "Proposed next" list, shown as "What's next" (and on the printed
+   handout). Keep each note to one or two sentences. */
 const ROADMAP = [
   {
     title: "Confidential student data sharing with outside districts",
@@ -941,8 +845,8 @@ const PROJECTS = [
       "Runbook: RUNBOOK.md in the repo (deploy, rollback, secrets, backups, triage)"
     ],
     media: [
-      { type: "img", src: "assets/ticketing-dashboard.png", caption: "Technician dashboard, open tickets by building" },
-      { type: "img", src: "assets/ticketing-mobile.png", caption: "Mobile request form with photo attachment" }
+      { type: "img", src: "assets/ticketing-dashboard.jpg", caption: "Technician dashboard, open tickets by building" },
+      { type: "img", src: "assets/ticketing-mobile.jpg", caption: "Mobile request form with photo attachment" }
     ]
   },
   {
@@ -1014,10 +918,10 @@ const PROJECTS = [
       "Runbook: README.md in the repo (deploy, first install, health checks, emergency unpublish)"
     ],
     media: [
-      { type: "img", src: "assets/app-gallery-home.png", caption: "Staff gallery with the app menu open (local copy with sample apps, before the September redesign)" },
-      { type: "img", src: "assets/app-gallery-upload.png", caption: "Upload form with a live preview of the gallery card (before the redesign)" },
-      { type: "img", src: "assets/app-gallery-review.png", caption: "Review queue: the automatic report flags a password box and an off-site form" },
-      { type: "img", src: "assets/app-gallery-signin.png", caption: "Sign-in page for anyone not signed in as staff (before the redesign)" }
+      { type: "img", src: "assets/app-gallery-home.jpg", caption: "Staff gallery with the app menu open (local copy with sample apps, before the September redesign)" },
+      { type: "img", src: "assets/app-gallery-upload.jpg", caption: "Upload form with a live preview of the gallery card (before the redesign)" },
+      { type: "img", src: "assets/app-gallery-review.jpg", caption: "Review queue: the automatic report flags a password box and an off-site form" },
+      { type: "img", src: "assets/app-gallery-signin.jpg", caption: "Sign-in page for anyone not signed in as staff (before the redesign)" }
     ]
   },
   {
@@ -1384,7 +1288,7 @@ const PROJECTS = [
       "Reached only through a Mac Studio relay, so the three nodes stay off the district network"
     ],
     media: [
-      { type: "img", src: "assets/cluster-frontend.png", caption: "Chat frontend answering live from the on-prem exo cluster" },
+      { type: "img", src: "assets/cluster-frontend.jpg", caption: "Chat frontend answering live from the on-prem exo cluster" },
       { type: "video", src: "assets/cluster-demo.mp4", caption: "Prompt answered by the resident Qwen3.6 35B-A3B (5-bit) model on the cluster" }
     ],
     operations: [
@@ -1489,12 +1393,14 @@ const PROJECTS = [
     id: "pickem-bench",
     name: "Pick'em Bench",
     category: "personal",
-    status: "live",
-    period: "2026 - present",
-    tagline: "Six AI models pick every NFL game from one prompt, then get graded against the closing line.",
-    summary: "An evaluation harness that happens to be about football. Every week six language models, five hosted and one running on the home server, get the identical prompt: the schedule plus each team's record, scoring and results. Each returns a final score and a win probability per game. Picks are saved once and fingerprinted before kickoff, then graded straight-up, against the spread, on the total and on calibration, next to two no-model baselines. The prompt is run as separate tracks that change one thing at a time: scores only, then ratings and injuries, then the model's own past scorecard, then the betting line itself, then a structured debate before the pick, so each change can be measured against the same games. A public site shows the standings, each model's stated reasoning beside the data it was given, and where the models disagree with the market. A season panel titled 'Is any of this real?' then puts every record through the statistics: is it distinguishable from a coin flip, and from the market, yet.",
+    status: "done",
+    period: "2026 season",
+    tagline: "Six AI models picked NFL games from one identical prompt and were graded against the market. None of them beat it.",
+    summary: "An evaluation harness that happens to be about football. Every week six language models, five hosted and one running on the home server, get the identical prompt: the schedule plus each team's record, scoring and results. Each returns a final score and a win probability per game. Picks are saved once and fingerprinted before kickoff, then graded straight-up, against the spread, on the total and on calibration, next to two no-model baselines. The prompt is run as separate tracks that change one thing at a time: scores only, then ratings and injuries, then the model's own past scorecard, then the betting line itself, then a structured debate before the pick, so each change can be measured against the same games. A public site shows the standings, each model's stated reasoning beside the data it was given, and where the models disagree with the market. A season panel titled 'Is any of this real?' then puts every record through the statistics: is it distinguishable from a coin flip, and from the market, yet. The season is over and the timers are off: across 160 games in weeks 5 to 15, no model beat the closing line.",
     stack: ["Node (zero deps)", "React", "Vite", "OpenRouter", "Ollama", "systemd timers", "GitHub Pages"],
     impact: [
+      "Result: the models picked the winner 69.2% of the time, against 72.7% for simply taking the favorite in the same games",
+      "Of the five tracks, only the one that added ratings and injuries looked helpful, and only just; the others added nothing, so next season can be cheaper",
       "Six models answer one identical prompt; a full week of picks costs about 10 cents",
       "Picks are write-once and SHA-256 fingerprinted; a late or edited pick is dropped or flagged",
       "On the original tracks, spread and over/under results are derived from each predicted score, so the model never sees a line",
@@ -1503,10 +1409,10 @@ const PROJECTS = [
       "'Is any of this real?' panel: each spread record gets a 95% Wilson range against 50% and the 52.4% break-even, plus the chance a coin does as well; calibration is scored against the de-vigged closing moneyline, paired per game, with no verdict inside 2 standard errors",
       "The same panel shows how often each model just picks the favorite and how often all six pick the same winner",
       "A fact-check pass flagged 8 stated reasons that contradicted the data in week 5, 7 of them from the smallest model",
-      "Runs unattended: timers pick, grade, commit and publish, and a failure sends a phone alert"
+      "Ran unattended in season: timers picked, graded, committed and published, and a failure sent a phone alert"
     ],
     media: [
-      { type: "img", src: "assets/pickem-bench-card.png", caption: "Week 5 card: every model's predicted score, with the spread and total sides it implies" }
+      { type: "img", src: "assets/pickem-bench-card.jpg", caption: "Week 5 card: every model's predicted score, with the spread and total sides it implies" }
     ],
     links: [
       { label: "Live site", href: "https://jasoncamp311.github.io/pickem-bench/" },
@@ -1514,7 +1420,7 @@ const PROJECTS = [
     ],
     operations: [
       "Source: github.com/JasonCamp311/pickem-bench (public); the site is GitHub Pages from the docs folder",
-      "Two systemd user timers on the Fedora server: picks Tuesday and Wednesday 10:00, lines and grading daily 08:00",
+      "Two systemd user timers on the Fedora server ran picks and grading during the season; both are off until the next one",
       "The server is the only writer of the data folder and pushes with a deploy key scoped to this one repository",
       "Failed runs notify by ntfy; regular season only"
     ],
@@ -1538,41 +1444,93 @@ const PROJECTS = [
     }
   },
   {
-    id: "discord-bot",
-    name: "AI Community Bot",
+    id: "newtone",
+    name: "Newtone",
+    category: "personal",
+    status: "build",
+    period: "2026",
+    tagline: "A music studio I built for myself, where I can see how every sound is made.",
+    summary: "A desktop music studio for one user: me. It opens on a 3D room with the gear on the desk, and each piece is a working station: a modular synth you patch with cables, a sampler, a drum machine, keys, a song arranger, and a mixer. I'm a beginner at music, so it also teaches, with ten lessons that point at the real controls. It runs entirely on my own PC with no account and nothing uploaded. The first full version came together in late December; now I'm using it and tuning how it sounds.",
+    stack: ["TypeScript", "Web Audio", "Three.js", "Vite", "Node"],
+    impact: [
+      "The synth works out every point of the wave itself, 48,000 times a second, by following the cables on screen",
+      "One list describes every module, knob and jack; the sound code, the rack on screen and the lessons all read from it",
+      "Every edit goes through one function, which is why undo and autosave work everywhere",
+      "Songs are plain text files, and a save is refused if the file changed underneath, so two windows can't overwrite each other's work",
+      "Notes are queued a tenth of a second ahead, so the beat holds steady even when the screen is busy",
+      "Real-browser tests cover each station, live playback, exports, and a beginner's first hour"
+    ],
+    media: [
+      { type: "img", src: "assets/newtone-room.jpg", caption: "The room: every piece of gear on the desk opens as a working station" },
+      { type: "img", src: "assets/newtone-synth.jpg", caption: "The modular synth, patched with virtual cables" }
+    ]
+  },
+  {
+    id: "mcp-servers",
+    name: "AI Tool Servers (MCP)",
     category: "personal",
     status: "live",
-    period: "2024 - present",
-    tagline: "Production discord.py bot with an AI assistant, per-user memory, and a full voice pipeline.",
-    summary: "A production Discord bot serving my community around the clock, built on discord.py with a modular cog architecture: economy, games, music, and an AI assistant. The assistant runs Hermes 3 locally via Ollama with per-user long-term memory (Mem0 + Chroma), so it remembers context across conversations, and users can wipe their own memory with a single command. A voice pipeline adds Kokoro TTS and RVC voice conversion. It runs on Fedora under rootless Podman with SELinux enforcing.",
-    stack: ["Python", "discord.py", "Ollama / Hermes 3", "Mem0 + Chroma", "Kokoro TTS", "RVC", "Podman"],
+    period: "2026 - present",
+    tagline: "Seven small servers that let an AI assistant check on and work with my home systems, within limits I set.",
+    summary: "The Model Context Protocol lets an AI assistant use outside tools. I wrote seven servers for mine, covering server health, downloads, the media library, the home network, personal goals, and sports. I can ask in a chat whether anything at home needs attention and get an answer from the live systems. They run as one service on the home server, and most of the design work went into what the assistant is not allowed to do.",
+    stack: ["Python", "Model Context Protocol", "SQLite", "Cloudflare Tunnel", "systemd"],
     impact: [
-      "Always-on production service on self-managed infrastructure",
-      "Per-user AI memory with user-controlled deletion (!forgetme)",
-      "Modular cog architecture: features ship independently without downtime",
-      "Deploys build right away but restart only when nobody is in a voice channel",
-      "Local inference: zero API spend, full data ownership",
-      "Rootless containers with SELinux enforcing, security as a default not an afterthought"
+      "Two locks on the door: a request has to come from the AI provider's published addresses and carry a secret token",
+      "The restart tool works only on a short allowlist; anything else is refused with the reason",
+      "The health overview reports only what's wrong, so the answer is short when all is well",
+      "A separate local interface lets my other bots reuse the same tools, each with its own token and its own list of what it may call",
+      "Offline, live, and end-to-end tests run against a throwaway copy, never the real service"
     ],
-    media: [],
-    code: {
-      lang: "python",
-      label: "cogs/jeffprady.py — the forgiving answer matcher behind multiplayer Jeopardy",
-      source: `def _normalize_answer(text: str) -> str:
-    """Lowercase, strip Jeopardy question phrasing, remove punctuation."""
-    t = text.lower().strip()
-    t = re.sub(r"^(what|who|where|when)\\s+(is|are|was|were|did)\\s+(a\\s+|an\\s+|the\\s+)?", "", t)
-    t = re.sub(r"[^\\w\\s]", "", t)
-    return " ".join(t.split())
-
-
-def _answers_match(user: str, correct: str) -> bool:
-    u = _normalize_answer(user)
-    c = _normalize_answer(correct)
-    if not u or not c:
-        return False
-    return u == c or c in u or u in c`
-    }
+    operations: [
+      "Source: private GitHub repo",
+      "One systemd service, bound to the machine itself and reached only through the tunnel",
+      "Tokens and settings live outside the repo"
+    ],
+    media: []
+  },
+  {
+    id: "overnight-agents",
+    name: "Overnight Agents",
+    category: "personal",
+    status: "live",
+    period: "2026 - present",
+    tagline: "AI agents that work through a queue while I sleep and leave me a brief to approve in the morning.",
+    summary: "A scheduler on my home server that runs AI coding agents overnight. I queue a feature; one session writes the spec, another builds it in its own copy of the repo, and separate read-only reviewers check it. In the morning I get a short brief: what changed, what the tests said, what the reviewers raised, and how to back it out. I approve it, send it back, or drop it.",
+    stack: ["Claude Code (headless)", "Python", "Bash", "systemd timers", "Git worktrees"],
+    impact: [
+      "Nothing merges, pushes, or deploys on its own; that decision stays with me",
+      "In the newest pipeline, tests are run by a script and judged by exit code, not by asking the agent whether they passed",
+      "Each job has its own list of allowed and denied tools",
+      "A budget check reads live usage before each job and skips it when over the cap, or when the reading isn't available",
+      "A separate morning check covers the server's health, network, and security, with no AI involved"
+    ],
+    operations: [
+      "Runs from systemd timers, one job at a time",
+      "Reports arrive as a direct message each morning"
+    ],
+    media: []
+  },
+  {
+    id: "claurde",
+    name: "Community Music Bot",
+    category: "personal",
+    status: "live",
+    period: "2026 - present",
+    tagline: "A music bot for my friends' Discord server, rewritten to do one job well.",
+    summary: "The bot we ran before did everything: games, an economy, an AI assistant, and music. The logs showed about four games played in a month, while restarts kept cutting off the music. So in December I wrote a new one that only does music: a queue, radio stations, a soundboard, and walk-on themes. It took over from the old bot the same day I started it.",
+    stack: ["Python", "discord.py", "Podman", "TypeScript", "Three.js"],
+    impact: [
+      "Scope came from usage data: features nobody used were left out",
+      "Playback picks up where it left off after a restart",
+      "209 automated tests",
+      "Deploys build, smoke-test, restart, and verify in one script",
+      "A daily check warns me when a music source changes, before friends notice"
+    ],
+    operations: [
+      "Source: private GitHub repo",
+      "Runs as a rootless container under systemd on the home server"
+    ],
+    media: []
   },
   {
     id: "personal-assistant",
@@ -1581,7 +1539,7 @@ def _answers_match(user: str, correct: str) -> bool:
     status: "live",
     period: "2026 - present",
     tagline: "Single-owner assistant on a local 14B model, with code that checks the model actually did what it says.",
-    summary: "A private Discord DM assistant running on a local Qwen3 14B model through Ollama: reminders with follow-through, Google Calendar read and write, a morning briefing, saved-for-later items, voice-note transcription, and homelab status. It started as a cog in the community bot and was extracted into its own repo and container so it deploys independently. The interesting engineering is in the loop around the model: small local models claim actions they never took and get date math wrong, so the code resolves dates against the real clock, detects action claims that have no tool call behind them, and replaces an unbacked claim with the actual state.",
+    summary: "A private Discord DM assistant running on a local Qwen3 14B model through Ollama: reminders with follow-through, Google Calendar read and write, a morning briefing, saved-for-later items, voice-note transcription, and homelab status. It started inside an earlier community bot and was extracted into its own repo and container so it deploys independently. The interesting engineering is in the loop around the model: small local models claim actions they never took and get date math wrong, so the code resolves dates against the real clock, detects action claims that have no tool call behind them, and replaces an unbacked claim with the actual state.",
     stack: ["Python", "discord.py", "Ollama / Qwen3 14B", "Function calling", "Google Calendar API", "faster-whisper", "Podman quadlet", "systemd timers"],
     impact: [
       "In daily use since September 2026; talks to exactly one user and ignores everyone else",
@@ -1594,7 +1552,7 @@ def _answers_match(user: str, correct: str) -> bool:
     ],
     operations: [
       "Source: GitHub repo; deploy.sh pulls, rebuilds the image, and restarts the service",
-      "Runs as a rootless Podman quadlet under systemd, separate from the community bot",
+      "Runs as a rootless Podman quadlet under systemd, separate from the music bot",
       "Watchdog timer polls /healthz every 5 minutes; three misses restart the service and send a push notification",
       "Status page at /status for a small rack display, refreshed from a one-minute host collector"
     ],
@@ -1626,6 +1584,7 @@ def _answers_match(user: str, correct: str) -> bool:
   },
   {
     id: "discord-activity",
+    hide: true,
     name: "Discord Activity: Game Platform",
     category: "games",
     status: "build",
@@ -1639,7 +1598,7 @@ def _answers_match(user: str, correct: str) -> bool:
       "Real-time 3D rendered inside Discord's embedded iframe constraints"
     ],
     media: [
-      { type: "img", src: "assets/activity-games.png", caption: "Game select screen" }
+      { type: "img", src: "assets/activity-games.jpg", caption: "Game select screen" }
     ]
   },
   {
@@ -1670,7 +1629,7 @@ def _answers_match(user: str, correct: str) -> bool:
     ],
     media: [
       { type: "img", src: "assets/party-theater.jpg", caption: "Theater room view" },
-      { type: "img", src: "assets/party-theater-lobby.png", caption: "Lobby with the avatar customizer, captured live from the dev server" }
+      { type: "img", src: "assets/party-theater-lobby.jpg", caption: "Lobby with the avatar customizer, captured live from the dev server" }
     ],
     code: {
       lang: "typescript",
@@ -1714,7 +1673,7 @@ currentPlayback(): PlaybackState {
       "10 test files cover restart determinism, scoring, weapons, and audio"
     ],
     media: [
-      { type: "img", src: "assets/feral-beast-select.png", caption: "Beast select, captured from the standalone build" }
+      { type: "img", src: "assets/feral-beast-select.jpg", caption: "Beast select, captured from the standalone build" }
     ],
     code: {
       lang: "csharp",
@@ -1756,7 +1715,7 @@ if (_telegraphTimer <= 0f)
       "Phase 1 (graybox course, ragdoll bail, respawn) complete and awaiting playtest"
     ],
     media: [
-      { type: "img", src: "assets/onewheel-carve.png", caption: "Mid-bail on the carve rings — the debug HUD tracks edge angle, grip, and motor load" }
+      { type: "img", src: "assets/onewheel-carve.jpg", caption: "Mid-bail on the carve rings — the debug HUD tracks edge angle, grip, and motor load" }
     ],
     code: {
       lang: "gdscript",
@@ -1797,7 +1756,7 @@ motor_load = absf(tau_demand) / maxf(torque_avail, 1.0)`
       "The whole 3D kitchen is built procedurally — the scene file is six lines"
     ],
     media: [
-      { type: "img", src: "assets/bakey-kitchen.png", caption: "The kitchen at shift start, captured by the game's bot-play screenshot mode" }
+      { type: "img", src: "assets/bakey-kitchen.jpg", caption: "The kitchen at shift start, captured by the game's bot-play screenshot mode" }
     ],
     code: {
       lang: "gdscript",
@@ -1844,7 +1803,7 @@ static func lamp_fill_for(dish: StringName) -> float:
       { label: "Source", href: "https://github.com/JasonCamp311/draft-war-room" }
     ],
     media: [
-      { type: "img", src: "assets/draft-war-room-board.png", caption: "Pick #124 of a replayed draft: survival odds, VORP, and a live recommendation" }
+      { type: "img", src: "assets/draft-war-room-board.jpg", caption: "Pick #124 of a replayed draft: survival odds, VORP, and a live recommendation" }
     ],
     code: {
       lang: "javascript",
@@ -1908,8 +1867,8 @@ scheduleNextPoll(delay);`
       "Video originals are kept out of Git by design; the site references them, the archive stores them"
     ],
     media: [
-      { type: "img", src: "assets/recipe-book-home.png", caption: "Home page with sample content, captured from the static build" },
-      { type: "img", src: "assets/recipe-book-recipe.png", caption: "Recipe header as an index card, with cook mode one tap away" }
+      { type: "img", src: "assets/recipe-book-home.jpg", caption: "Home page with sample content, captured from the static build" },
+      { type: "img", src: "assets/recipe-book-recipe.jpg", caption: "Recipe header as an index card, with cook mode one tap away" }
     ],
     code: {
       lang: "typescript",
@@ -1932,6 +1891,7 @@ export function parseDurations(text: string): StepSegment[] {
   },
   {
     id: "jellyfin-push",
+    hide: true,
     name: "Jellyfin Push Pipeline",
     category: "personal",
     status: "live",
@@ -1971,6 +1931,7 @@ $title    = ConvertTo-SafeName ((Get-Culture).TextInfo.ToTitleCase($titleRaw.Tri
   },
   {
     id: "media-sharing",
+    hide: true,
     name: "Invite-Only Media Sharing",
     category: "personal",
     status: "live",
@@ -2036,7 +1997,7 @@ $title    = ConvertTo-SafeName ((Get-Culture).TextInfo.ToTitleCase($titleRaw.Tri
       "Secure remote access via Tailscale, nothing exposed to the open internet",
       "Media library lives on a Synology NAS mounted over NFS; service databases stay on the server's SSD",
       "Nightly configuration backup to the NAS, with a written restore guide",
-      "The server's lid LED strip is a health light: dark when all is well, a hazard pattern when a service is down or AC power is lost",
+      "December 2026: retired the failing laptop and moved the whole server to a desktop tower",
       "SSH is keys-only; container images and OS packages update on timers",
       "Since October 2026 the whole host is described in an Ansible playbook with a nightly drift check (see Homelab as Code)",
       "Read-only morning checks (November 2026): both DNS resolvers, certificate expiry, a listening-port baseline, pending security updates, 30 HTTP probes, and backup age, summarized in one message; quiet when healthy"
@@ -2207,7 +2168,7 @@ WantedBy=default.target
       "Personal infrastructure, kept separate from district systems"
     ],
     media: [
-      { type: "img", src: "assets/inference-dashboard.png", caption: "Grafana dashboard under a load test: throughput, latency percentiles, queue depth, KV cache, and GPU" }
+      { type: "img", src: "assets/inference-dashboard.jpg", caption: "Grafana dashboard under a load test: throughput, latency percentiles, queue depth, KV cache, and GPU" }
     ]
   }
 ];
@@ -2220,85 +2181,76 @@ const STATUS = {
   live:   { label: "In production" },
   build:  { label: "In development" },
   design: { label: "Design phase" },
+  done:   { label: "Complete" },
 };
-const CATS = { district: "District / Work", personal: "Personal Lab", games: "Game Dev" };
+const CATS = { district: "District", personal: "Personal", games: "Game dev" };
 
 const $ = (s, el=document) => el.querySelector(s);
-const esc = (t) => { const d=document.createElement("div"); d.textContent=t; return d.innerHTML; };
+const esc = (t) => { const d=document.createElement("div"); d.textContent=t; return d.innerHTML.replace(/"/g, "&quot;"); };
+const badge = (p) => `<span class="badge ${p.status}"><span class="bdot"></span>${STATUS[p.status].label}</span>`;
 
-/* ?view=district: district-only board, District filter preselected, Game Dev filter hidden. */
+/* hide: true keeps an entry in this file but off the page everywhere. */
+for (let i = PROJECTS.length; i--;) if (PROJECTS[i].hide) PROJECTS.splice(i, 1);
+
+/* ?view=district: work only. Personal sections, projects and filters are hidden. */
 const DISTRICT_VIEW = new URLSearchParams(location.search).get("view") === "district";
 const isDistrict = (p) => p.category === "district";
 const countPool = DISTRICT_VIEW ? PROJECTS.filter(isDistrict) : PROJECTS;
+const byId = Object.fromEntries(countPool.map(p => [p.id, p]));
+if (DISTRICT_VIEW) { $("#after").hidden = true; $("#nav-after").hidden = true; }
 
-/* hero metrics */
 $("#metrics").innerHTML = METRICS.map(m => {
   const num = typeof m.num === "function" ? m.num(countPool) : m.num;
   return `<div class="metric"><div class="num">${esc(num)}</div><div class="lbl">${esc(m.lbl)}</div></div>`;
 }).join("");
 
-/* system board */
-const byId = Object.fromEntries(PROJECTS.map(p => [p.id, p]));
-const boardRows = BOARD
-  .map(row => ({ row, p: byId[row.id] }))
-  .filter(({ p }) => p && (!DISTRICT_VIEW || isDistrict(p)));
-/* One rack per category, BOARD order top to bottom, 2U per system.
-   Racks share a height (the fullest rack plus one blanking panel) so
-   their tops and feet line up; spare space is filled with blanks. */
-const RACKS = [
-  { key: "district", label: "District" },
-  { key: "personal", label: "Home lab" },
-].map(r => ({ ...r, rows: boardRows.filter(({ p }) => p.category === r.key) }))
- .filter(r => r.rows.length);
-const RACK_U = Math.max(...RACKS.map(r => r.rows.length)) * 2 + 2;
-let unitIdx = 0;
-$("#board").innerHTML = `<div class="racks">${RACKS.map(r => {
-  const blanks = (RACK_U - r.rows.length * 2) / 2;
-  const units = r.rows.map(({ row, p }) => `<a class="unit ${p.status}" style="--i:${unitIdx++}" href="#" data-open="${p.id}" title="${esc(p.name)}: ${esc(p.tagline)}">
-      <span class="u-leds" aria-hidden="true"><i class="led pwr"></i><i class="led act"></i></span>
-      <span class="u-body"><span class="u-name">${esc(p.name)}</span>
-        <span class="u-tag">${esc(p.tagline)}</span></span>
-      <span class="u-lcd">${esc(row.metric)}</span>
-      <span class="sr-only">${esc(STATUS[p.status].label)}</span>
-    </a>`).join("") + `<div class="unit blank" aria-hidden="true"></div>`.repeat(blanks);
-  const uMarks = Array.from({ length: RACK_U }, (_, k) => `<span>${RACK_U - k}</span>`).join("");
-  return `<figure class="rack">
-    <figcaption class="rack-cap"><span class="rname">${esc(r.label)}</span>
-      <span class="rmeta">${r.rows.length} systems · ${RACK_U}U</span></figcaption>
-    <div class="rack-frame">
-      <div class="rail l" aria-hidden="true">${uMarks}</div>
-      <div class="rack-units">${units}</div>
-      <div class="rail r" aria-hidden="true"></div>
-    </div>
-  </figure>`;
-}).join("")}</div>`;
-const liveCount = countPool.filter(p => p.status === "live").length;
-$("#board-count").textContent = `${countPool.length} systems · ${liveCount} in production`;
+/* hero rack */
+const boardRows = BOARD.map(row => ({ row, p: byId[row.id] })).filter(({ p }) => p);
+$("#board").innerHTML = boardRows.map(({ row, p }, i) =>
+  `<button type="button" class="unit ${p.status}" style="--i:${i}" data-open="${p.id}">
+    <span class="lamp" aria-hidden="true"></span><b>${esc(row.label)}</b><i>${esc(row.metric)}</i>
+    <span class="sr-only">${esc(STATUS[p.status].label)}. Open details.</span></button>`).join("");
 
-/* proposed next */
-if (ROADMAP.length){
-  $("#roadmap-list").innerHTML = ROADMAP.map((r, i) => `<div class="roadmap-row" style="--i:${i}">
-    <span class="idx" aria-hidden="true">${String(i+1).padStart(2,"0")}</span>
-    <span class="rtitle">${esc(r.title)}</span>
-    <span class="rnote">${esc(r.note)}</span>
-  </div>`).join("");
-} else {
-  $("#roadmap").hidden = true;
-}
+const caseHTML = (f, i) => { const p = byId[f.id]; return p ? `<article class="case" style="--tint:var(--t-${f.tint});--n:${i}">
+  <div class="case-txt">
+    <div class="name">${esc(p.name)} ${badge(p)}</div>
+    <h3>${esc(f.title)}</h3><p>${esc(f.text)}</p>
+    <div class="figs">${f.figs.map(([n, l]) => `<div><b>${esc(n)}</b>${esc(l)}</div>`).join("")}</div>
+    <button type="button" class="more" data-open="${p.id}">Full write-up<span class="sr-only">: ${esc(p.name)}</span></button>
+  </div>
+  <div class="case-fig"><div class="case-pic${f.phone ? " phone" : ""}">
+    <img class="win" src="${f.img}" alt="${esc(f.alt)}" width="1600" height="1000" loading="lazy">
+    ${f.phone ? `<img class="mob" src="${f.phone}" alt="The same system on a phone" loading="lazy">` : ""}</div>
+    ${f.note ? `<p class="pic-note">${esc(f.note)}</p>` : ""}</div>
+</article>` : ""; };
+$("#cases").innerHTML = FEATURED.map(caseHTML).join("");
+$("#also").innerHTML = ALSO.filter(a => byId[a.id]).map(a => `<article><h3>${esc(a.title)}</h3><p>${esc(a.text)}</p>
+  <button type="button" class="more" data-open="${a.id}">${esc(byId[a.id].name)}</button></article>`).join("");
+$("#play").innerHTML = PLAY.filter(t => byId[t.id]).map((t, i) => `<button type="button" class="tile${i ? "" : " big"}" data-open="${t.id}">
+  <span class="pic"><img src="${t.img}" alt="" style="--at:${t.at}" loading="lazy"></span>
+  <span><b>${esc(byId[t.id].name)}</b><span class="txt">${esc(t.text)}</span></span></button>`).join("");
+
+$("#board-count").textContent = `All ${countPool.length}, with my role, how each one is built, and how it runs. The status shows what is live and what is still in progress.`;
+if (ROADMAP.length) $("#roadmap-list").innerHTML = ROADMAP.map(r => `<div><dt>${esc(r.title)}</dt><dd>${esc(r.note)}</dd></div>`).join("");
+else $("#roadmap").hidden = true;
+$("#contact").innerHTML = CONTACT.map(c => `<a href="${esc(c.href)}"${c.href.startsWith("mailto:") ? "" : ' target="_blank" rel="noopener"'}>${esc(c.label)}</a>`).join("");
+/* The button prints the short version; the browser's own Print gives the full handout. */
+$("#print-btn").addEventListener("click", () => { document.documentElement.classList.add("brief"); window.print(); });
+window.addEventListener("afterprint", () => document.documentElement.classList.remove("brief"));
 
 /* filters */
 const FILTERS = [
   { key: "all", label: "All" },
-  { key: "district", label: "District / Work" },
-  { key: "personal", label: "Personal Lab" },
-  { key: "games", label: "Game Dev" },
+  { key: "district", label: "District" },
+  { key: "personal", label: "Personal" },
+  { key: "games", label: "Game dev" },
   { key: "live", label: "In production" },
 ];
 let active = DISTRICT_VIEW ? "district" : "all";
 const filterWrap = $("#filters");
-FILTERS.filter(f => !(DISTRICT_VIEW && f.key === "games")).forEach(f => {
-  const count = f.key === "all" ? PROJECTS.length
-    : PROJECTS.filter(p => p.category === f.key || p.status === f.key).length;
+FILTERS.filter(f => !DISTRICT_VIEW || f.key === "district" || f.key === "live").forEach(f => {
+  const count = f.key === "all" ? countPool.length
+    : countPool.filter(p => p.category === f.key || p.status === f.key).length;
   const b = document.createElement("button");
   b.className = "fbtn";
   b.setAttribute("aria-pressed", f.key === active);
@@ -2339,7 +2291,7 @@ document.fonts?.ready.then(movePill);
 /* Mission control: a rail of projects and one screen that shows the
    selected project. Rack units and the command palette select into it. */
 const CAT_ORDER = ["district", "personal", "games"];
-const RAIL_LABEL = { district: "District", personal: "Home lab", games: "Game dev" };
+const RAIL_LABEL = { district: "District", personal: "Personal", games: "Game dev" };
 const mcSec = $("#projects"), mcList = $("#mc-list"), mcItems = $("#mc-items"), mcBeam = $("#mc-beam"),
       mcScreen = $("#mc-screen"), mcScan = $("#mc-scan"), mcView = $("#mc-view");
 const mcSay = document.createElement("span");
@@ -2348,7 +2300,7 @@ mcSec.append(mcSay);
 let railList = [], current = null;
 
 function renderList(){
-  const list = PROJECTS.filter(p => active === "all" || p.category === active || p.status === active);
+  const list = countPool.filter(p => active === "all" || p.category === active || p.status === active);
   railList = CAT_ORDER.flatMap(c => list.filter(p => p.category === c));
   let html = "", group = "";
   railList.forEach(p => {
@@ -2442,14 +2394,14 @@ function show(id, opts = {}){
   if (changed && !REDUCED) tune(p);
 }
 
-/* The channel change: a scan line sweeps down the screen, the picture
-   flares and settles, sections paint in, and the title decodes. */
+/* The channel change: a scan line sweeps down the screen, and
+   sections paint in, and the title decodes. */
 const GLYPHS = "ABCDEFGHJKLMNPQRSTUVWXYZ0123456789#%&*+<>/";
 function tune(p){
-  mcView.classList.remove("tuning"); mcScan.classList.remove("go"); mcScreen.classList.remove("flash");
+  mcView.classList.remove("tuning"); mcScan.classList.remove("go");
   void mcScreen.offsetWidth; /* restart the animations */
   mcScan.style.setProperty("--h", `${mcScreen.clientHeight}px`);
-  mcView.classList.add("tuning"); mcScan.classList.add("go"); mcScreen.classList.add("flash");
+  mcView.classList.add("tuning"); mcScan.classList.add("go");
   const h = mcView.querySelector("h2"), text = p.name, t0 = performance.now(), DUR = 520;
   (function step(now){
     if (current !== p.id || !h.isConnected) return;
@@ -2481,12 +2433,17 @@ mcList.addEventListener("keydown", (e) => {
   }
 });
 
-/* From the rack board or the palette: select it and bring the console up. */
+/* Layout position, not the on-screen one: scroll effects may have moved it. */
+const pageTop = (el) => { let y = 0; for (; el; el = el.offsetParent) y += el.offsetTop; return y; };
+const toConsole = (behavior) => scrollTo({ top: pageTop(mcSec) - 76, behavior });
+
+/* From the rack, a case study or the palette: select it and bring the console up. */
 function openDetail(id){
   if (!byId[id]) return;
-  if (!railList.some(p => p.id === id)) filterWrap.querySelector('.fbtn[data-key="all"]')?.click();
+  if (!railList.some(p => p.id === id)) filterWrap.querySelector(`.fbtn[data-key="${DISTRICT_VIEW ? "district" : "all"}"]`)?.click();
   show(id);
-  mcSec.scrollIntoView({ behavior: REDUCED ? "auto" : "smooth", block: "start" });
+  toConsole(REDUCED ? "instant" : "smooth");
+  mcView.focus({ preventScroll: true });
 }
 
 function mediaHTML(m){
@@ -2519,27 +2476,28 @@ document.fonts?.ready.then(markRail);
 {
   const fromHash = decodeURIComponent(location.hash.slice(1));
   if (byId[fromHash]){
-    if (!railList.some(p => p.id === fromHash)) filterWrap.querySelector('.fbtn[data-key="all"]')?.click();
+    if (!railList.some(p => p.id === fromHash)) filterWrap.querySelector(`.fbtn[data-key="${DISTRICT_VIEW ? "district" : "all"}"]`)?.click();
     show(fromHash, { quiet: true });
-    requestAnimationFrame(() => mcSec.scrollIntoView({ block: "start" }));
+    requestAnimationFrame(() => toConsole("instant"));
   }
 }
 
-$("#stamp").textContent = LAST_UPDATED;
+$("#stamp").textContent = new Date(LAST_UPDATED + "T12:00").toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
 
 /* Printed handout: district projects only, flat single column, no media. */
-$("#print-sheet").innerHTML = `<div class="sec-label">District systems</div>` +
+$("#print-sheet").innerHTML = `<h2>District projects</h2>` +
   PROJECTS.filter(isDistrict).map(p => `<article class="p-proj">
-    <h2>${esc(p.name)}</h2>
+    <h3>${esc(p.name)}</h3>
     <p class="p-meta">${STATUS[p.status].label} · ${esc(p.period)}${p.role ? ` · ${esc(p.role)}` : ""}</p>
-    <p class="p-summary">${esc(p.summary)}</p>
+    <p class="p-tag">${esc(p.tagline)}</p>
+    <div class="p-full"><p class="p-summary">${esc(p.summary)}</p>
     ${p.stack.length ? `<p class="p-stack">Stack: ${p.stack.map(esc).join(" · ")}</p>` : ""}
     ${p.impact.length ? `<div class="p-label">What it delivers</div>
     <ul>${p.impact.map(i=>`<li>${esc(i)}</li>`).join("")}</ul>` : ""}
     ${p.lead && p.lead.length ? `<div class="p-label">How I led it</div>
     <ul>${p.lead.map(i=>`<li>${esc(i)}</li>`).join("")}</ul>` : ""}
     ${p.operations && p.operations.length ? `<div class="p-label">How it runs</div>
-    <ul>${p.operations.map(i=>`<li>${esc(i)}</li>`).join("")}</ul>` : ""}
+    <ul>${p.operations.map(i=>`<li>${esc(i)}</li>`).join("")}</ul>` : ""}</div>
   </article>`).join("");
 
 /* Theme toggle. No stored choice = follow the OS setting (via CSS media query);
@@ -2569,308 +2527,249 @@ $("#print-sheet").innerHTML = `<div class="sec-label">District systems</div>` +
   if (mq.addEventListener) mq.addEventListener("change", () => { if (!stored()) apply(); });
 })();
 
-/* Motion layer. Vanilla ports of React Bits (DotGrid, DecryptedText,
-   CountUp) and Aceternity UI (GlowingEffect, CardSpotlight), reading
-   colors from the page tokens so both themes stay in palette. Under
-   prefers-reduced-motion the dot grid draws once and nothing animates.
-   React Bits: Copyright (c) 2026 David Haz, MIT + Commons Clause,
-   https://github.com/DavidHDev/react-bits/blob/main/LICENSE.md
-   Aceternity UI: https://ui.aceternity.com */
-(function motionLayer(){
-  const root = document.documentElement;
-  const REDUCE = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const rgb = (v) => {
-    const m = v.trim().match(/^#?([\da-f]{2})([\da-f]{2})([\da-f]{2})$/i);
-    return m ? m.slice(1).map(x => parseInt(x, 16)) : [128, 128, 128];
-  };
-  let tok;
-  const readTokens = () => {
-    const cs = getComputedStyle(root);
-    tok = { line: rgb(cs.getPropertyValue("--line")), accent: rgb(cs.getPropertyValue("--accent")) };
-  };
-  readTokens();
-
-  /* DotGrid: dots warm toward the accent near the cursor, get shoved by
-     fast moves, and a click in the hero sends a shockwave. GSAP's
-     InertiaPlugin is swapped for a damped spring. */
-  (function dotGrid(){
-    const canvas = $(".dotgrid"), hero = $(".hero");
-    if (!canvas || !canvas.getContext) return;
-    const ctx = canvas.getContext("2d");
-    const DOT = 2.5, GAP = 22, PROX = 150, SHOCK = 240;
-    const ptr = { x: -1e4, y: -1e4, lx: 0, ly: 0, lt: 0 };
-    let dots = [], w = 0, h = 0, raf = 0, onScreen = true;
-
-    function build(){
-      const r = canvas.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
-      w = r.width; h = r.height;
-      canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const cell = DOT + GAP;
-      const cols = Math.floor((w + GAP) / cell), rows = Math.floor((h + GAP) / cell);
-      const sx = (w - (cell * cols - GAP)) / 2 + DOT / 2, sy = (h - (cell * rows - GAP)) / 2 + DOT / 2;
-      dots = [];
-      for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++)
-        dots.push({ cx: sx + x * cell, cy: sy + y * cell, ox: 0, oy: 0, vx: 0, vy: 0 });
-      draw();
-    }
-    function draw(){
-      ctx.clearRect(0, 0, w, h);
-      const [br, bg, bb] = tok.line, [ar, ag, ab] = tok.accent;
-      for (const d of dots){
-        const dx = d.cx - ptr.x, dy = d.cy - ptr.y, dsq = dx * dx + dy * dy;
-        const t = dsq < PROX * PROX ? 1 - Math.sqrt(dsq) / PROX : 0;
-        ctx.fillStyle = `rgb(${br + (ar - br) * t | 0},${bg + (ag - bg) * t | 0},${bb + (ab - bb) * t | 0})`;
-        ctx.beginPath();
-        ctx.arc(d.cx + d.ox, d.cy + d.oy, DOT / 2 + t * 1.25, 0, Math.PI * 2);
-        ctx.fill();
-      }
-    }
-    function tick(){
-      raf = 0;
-      let moving = false;
-      for (const d of dots){
-        d.vx = (d.vx - d.ox * 0.055) * 0.87;
-        d.vy = (d.vy - d.oy * 0.055) * 0.87;
-        d.ox += d.vx; d.oy += d.vy;
-        if (Math.abs(d.ox) + Math.abs(d.oy) + Math.abs(d.vx) + Math.abs(d.vy) > 0.05) moving = true;
-      }
-      draw();
-      const near = ptr.x > -PROX && ptr.x < w + PROX && ptr.y > -PROX && ptr.y < h + PROX;
-      if ((moving || near) && onScreen && !document.hidden) wake();
-    }
-    function wake(){ if (!REDUCE && !raf) raf = requestAnimationFrame(tick); }
-    function push(cx, cy, radius, strength, vx = 0, vy = 0){
-      for (const d of dots){
-        const dx = d.cx - cx, dy = d.cy - cy, dist = Math.hypot(dx, dy) || 1;
-        if (dist > radius) continue;
-        const f = (1 - dist / radius) * strength;
-        d.vx += (dx / dist) * f + vx; d.vy += (dy / dist) * f + vy;
-      }
-    }
-
-    window.addEventListener("pointermove", (e) => {
-      const r = canvas.getBoundingClientRect(), now = performance.now();
-      const dt = Math.max(8, now - (ptr.lt || now - 16));
-      const vx = (e.clientX - ptr.lx) / dt * 1000, vy = (e.clientY - ptr.ly) / dt * 1000;
-      const speed = Math.min(Math.hypot(vx, vy), 5000);
-      Object.assign(ptr, { x: e.clientX - r.left, y: e.clientY - r.top, lx: e.clientX, ly: e.clientY, lt: now });
-      if (REDUCE) return;
-      if (speed > 400) push(ptr.x, ptr.y, PROX * .8, speed / 900, vx * 0.0006, vy * 0.0006);
-      wake();
-    }, { passive: true });
-    hero.addEventListener("click", (e) => {
-      if (REDUCE) return;
-      const r = canvas.getBoundingClientRect();
-      push(e.clientX - r.left, e.clientY - r.top, SHOCK, 11);
-      wake();
-    });
-    if ("IntersectionObserver" in window)
-      new IntersectionObserver(([en]) => { onScreen = en.isIntersecting; if (onScreen) wake(); }).observe(canvas);
-    if ("ResizeObserver" in window) new ResizeObserver(build).observe(hero);
-    else window.addEventListener("resize", build);
-    new MutationObserver(() => { readTokens(); draw(); })
-      .observe(root, { attributes: true, attributeFilter: ["data-theme"] });
-    matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change", () => { readTokens(); draw(); });
-    build();
-  })();
-
-  /* DecryptedText: the accent phrase resolves left to right on load and
-     rescrambles briefly on hover. Screen readers get the plain text. */
-  (function decrypt(){
-    const el = $("#decrypt");
-    if (!el || REDUCE) return;
-    const text = el.textContent;
-    const pool = "abcdefghijklmnopqrstuvwxyz";
-    el.classList.add("decrypt");
-    el.innerHTML = `<span class="sr-only">${esc(text)}</span><span aria-hidden="true"></span>`;
-    const out = el.lastChild;
-    const paint = (revealed) => {
-      out.innerHTML = [...text].map((c, i) =>
-        c === " " || revealed(i) ? esc(c)
-          : `<span class="enc">${pool[Math.random() * pool.length | 0]}</span>`).join("");
-    };
-    let timer = 0;
-    function run(sequential){
-      clearInterval(timer);
-      let n = 0;
-      const steps = sequential ? text.length : 9;
-      timer = setInterval(() => {
-        n++;
-        paint(sequential ? (i) => i < n : () => n >= steps);
-        if (n >= steps) clearInterval(timer);
-      }, sequential ? 48 : 45);
-    }
-    paint(() => false);
-    setTimeout(() => run(true), 350);
-    el.addEventListener("mouseenter", () => run(false));
-  })();
-
-  /* CountUp: every number inside a hero metric counts up from zero,
-     keeping the surrounding text ("-", "-node") in place. */
-  (function countUp(){
-    if (REDUCE) return;
-    const nums = [...document.querySelectorAll(".metric .num")];
-    const DUR = 1600, ease = (t) => t === 1 ? 1 : 1 - Math.pow(2, -10 * t);
-    const jobs = nums.map(el => ({ el, final: el.textContent }));
-    const start = performance.now();
-    (function frame(now){
-      const t = Math.min(1, (now - start) / DUR);
-      for (const j of jobs)
-        j.el.textContent = j.final.replace(/\d+/g, (d) => String(Math.round(+d * ease(t))));
-      if (t < 1) requestAnimationFrame(frame);
-    })(start);
-  })();
-
-  /* Rack power-on: the first time the board scrolls into view, power
-     LEDs come up top to bottom. After that, live units' activity LEDs
-     flicker irregularly, and only while the racks are on screen. */
-  (function racks(){
-    const el = $(".racks");
-    if (!el) return;
-    if (REDUCE || !("IntersectionObserver" in window)) { el.classList.add("on"); return; }
-    const acts = [...el.querySelectorAll(".unit.live .act")];
-    let visible = false, timer = 0;
-    function flicker(){
-      for (const a of acts) a.classList.toggle("lit", Math.random() < (a.classList.contains("lit") ? 0.45 : 0.12));
-    }
-    new IntersectionObserver(([en]) => {
-      visible = en.isIntersecting;
-      if (visible && !el.classList.contains("on")) {
-        el.classList.add("on");
-        const settle = acts.length * 85 + 700;
-        setTimeout(() => { if (visible && !timer) timer = setInterval(flicker, 110); }, settle);
-        return;
-      }
-      if (visible && !timer && el.classList.contains("on")) timer = setInterval(flicker, 110);
-      if (!visible && timer) { clearInterval(timer); timer = 0; acts.forEach(a => a.classList.remove("lit")); }
-    }, { rootMargin: "0px 0px -35% 0px" }).observe(el);
-  })();
-
+/* The rack: lamps flicker like working gear, the switch cuts the power, and
+   Newton (the cat) has opinions. */
+(function rack(){
+  const el = $("#rack"), power = $("#power"), note = $("#rack-note"), cat = $("#cat"), says = $("#cat-says");
+  const lamps = [...el.querySelectorAll(".unit.live .lamp")];
+  const LINES = ["Newton, night shift.", "Uptime is a warm place to nap.", "I approve this deploy.", "The rack is warm. I live here now."];
+  let on = true, seen = true, line = 0, nap = 0;
+  const idle = "Pick a system to see how it works.";
+  note.textContent = idle;
+  function say(text){
+    says.textContent = text; says.classList.add("show"); cat.classList.add("awake");
+    clearTimeout(nap);
+    nap = setTimeout(() => { says.classList.remove("show"); cat.classList.remove("awake"); }, 3200);
+  }
+  cat.addEventListener("click", () => say(LINES[line++ % LINES.length]));
+  power.addEventListener("click", () => {
+    on = !on;
+    el.classList.toggle("on", on);
+    power.setAttribute("aria-pressed", String(on));
+    note.textContent = on ? idle : "Lights out. The real ones are still running.";
+    say(on ? "Better." : "Hey. That was warm.");
+  });
+  if (REDUCED || !lamps.length) return;
+  if ("IntersectionObserver" in window) new IntersectionObserver(([e]) => { seen = e.isIntersecting; }).observe(el);
+  setInterval(() => {
+    if (!on || !seen || document.hidden) return;
+    const l = lamps[Math.random() * lamps.length | 0];
+    l.classList.add("blip"); setTimeout(() => l.classList.remove("blip"), 90);
+  }, 260);
 })();
 
-/* Console layer, part 2: the hero status terminal and the command palette. */
-(function consoleLayer(){
-  /* Status terminal (after Cult UI's TerminalAnimation): types a command,
-     then prints live systems from BOARD with their board metric. */
-  (function terminal(){
-    const body = $("#term-body");
-    if (!body) return;
-    const live = boardRows.filter(({ p }) => p.status === "live").slice(0, 6);
-    const width = Math.max(...live.map(({ p }) => p.id.length)) + 2;
-    const cmd = "status --live";
-    const lines = [
-      ...live.map(({ row, p }) => `<span class="up">●</span> ${esc(p.id.padEnd(width))}<span class="dim">${esc(row.metric)}</span>`),
-      "",
-      `<span class="dim">${liveCount} of ${countPool.length} systems in production</span>`,
-    ];
-    const prompt = `<span class="p">jason@lab</span><span class="dim">:~$</span> `;
-    const cursor = `<span class="cur"></span>`;
-    const finish = () => { body.innerHTML = `${prompt}${cmd}\n${lines.join("\n")}\n${prompt}${cursor}`; };
-    if (REDUCED) return finish();
-    let typed = 0, shown = 0;
-    const paint = () => {
-      body.innerHTML = `${prompt}${cmd.slice(0, typed)}${typed < cmd.length ? cursor : ""}` +
-        (typed >= cmd.length ? `\n${lines.slice(0, shown).join("\n")}` : "");
-    };
-    paint();
-    setTimeout(function type(){
-      if (typed < cmd.length){ typed++; paint(); return setTimeout(type, 45 + Math.random() * 60); }
-      if (shown < lines.length){ shown++; paint(); return setTimeout(type, shown === 1 ? 260 : 110); }
-      finish();
-    }, 900);
-  })();
+/* Scroll effects: things arrive as you reach them and leave as you pass.
+   Native scrolling is untouched; this only reads the position and sets
+   opacity, transforms and clips. Off under reduced motion. */
+(function scrollFx(){
+  const root = document.documentElement, bar = $("header.top"), prog = $(".progress");
+  if (REDUCED) return;
+  root.classList.add("motion");
+  const clamp = (v) => Math.min(1, Math.max(0, v));
+  const out = (p) => 1 - Math.pow(1 - p, 3);
+  const set = (el, k, v) => { const c = el._fx || (el._fx = {}); if (c[k] !== v){ c[k] = v; k[0] === "-" ? el.style.setProperty(k, v) : el.style[k] = v; } };
 
-  /* Command palette (after Watermelon UI's CommandSearch): "/" or
-     Ctrl/Cmd+K opens it; jump to a project, filter, section or action. */
-  (function palette(){
-    const kbar = $("#kbar"), q = $("#kbar-q"), list = $("#kbar-list"), count = $("#kbar-count");
-    if (!kbar || !kbar.showModal) { $("#kbar-open")?.remove(); return; }
-    const clickFilter = (key) => filterWrap.querySelector(`.fbtn[data-key="${key}"]`)?.click();
-    const go = (sel) => $(sel)?.scrollIntoView({ behavior: REDUCED ? "auto" : "smooth" });
-    const themeBtn = $("#theme-toggle");
-    const items = [
-      ...[["System board", "#systems"], ["Projects", "#projects"], ["Proposed next", "#roadmap"]]
-        .filter(([, sel]) => !$(sel)?.hidden)
-        .map(([name, sel]) => ({ group: "Jump to", name, sub: "section", run: () => go(sel) })),
-      ...[...filterWrap.querySelectorAll(".fbtn")].map(b => ({
-        group: "Filter", name: `Show: ${b.firstChild.textContent.trim()}`, sub: `${b.querySelector(".cnt").textContent} projects`,
-        run: () => { clickFilter(b.dataset.key); go("#projects"); } })),
-      ...countPool.map(p => ({
-        group: "Projects", name: p.name, sub: p.tagline, meta: CATS[p.category], dot: p.status,
-        hay: `${p.name} ${p.tagline} ${p.stack.join(" ")} ${CATS[p.category]} ${STATUS[p.status].label}`.toLowerCase(),
-        run: () => openDetail(p.id) })),
-      { group: "Actions", name: "Toggle light / dark", sub: "theme", run: () => themeBtn?.click() },
-      { group: "Actions", name: "Print the district handout", sub: "File > Print layout", run: () => setTimeout(() => window.print(), 50) },
-      { group: "Actions", name: "Open GitHub", sub: "github.com/JasonCamp311", run: () => window.open("https://github.com/JasonCamp311", "_blank", "noopener") },
-    ];
-    items.forEach(it => { it.hay = it.hay || `${it.name} ${it.sub} ${it.group}`.toLowerCase(); });
+  /* [selector, how it arrives: x px, y px, starting scale] */
+  const items = [];
+  const add = (sel, fx) => document.querySelectorAll(sel).forEach((el, i) => items.push({ el, ...(typeof fx === "function" ? fx(i) : fx) }));
+  add(".metric", (i) => ({ y: 40, lag: i * .05 }));
+  add(".band h2, .band .intro", { y: 44 });
+  add(".also article", (i) => ({ y: 70, lag: i * .07 }));
+  add(".flow li, .flow-key", { y: 24 });
+  add(".team-notes article", (i) => ({ y: 60, lag: i * .07 }));
+  add(".tile.big", { y: 60, s: .9 });
+  add(".tile:not(.big)", (i) => ({ y: 80, x: [-50, 0, 50][i % 3], lag: (i % 3) * .05 }));
+  add(".next dl > div", (i) => ({ y: 50, lag: (i % 2) * .06 }));
 
-    let shown = [], sel = 0;
-    function score(it, words, raw){
-      const name = it.name.toLowerCase();
-      let s = 0;
-      for (const w of words){
-        if (!it.hay.includes(w)) return -1;
-        s += name.includes(w) ? 3 : 1;
-      }
-      if (name.startsWith(raw)) s += 5;
-      return s;
-    }
-    function render(){
-      const raw = q.value.trim().toLowerCase();
-      const words = raw.split(/\s+/).filter(Boolean);
-      shown = raw
-        ? items.map(it => ({ it, s: score(it, words, raw) })).filter(r => r.s >= 0)
-            .sort((a, b) => b.s - a.s).map(r => r.it)
-        : items;
-      sel = Math.min(sel, Math.max(0, shown.length - 1));
-      let html = "", group = "";
-      shown.forEach((it, i) => {
-        if (!raw && it.group !== group){ group = it.group; html += `<li class="kbar-group" role="presentation">${esc(group)}</li>`; }
-        html += `<li class="kbar-item" role="option" id="k-${i}" data-i="${i}" aria-selected="${i === sel}">
-          <span class="k-dot ${it.dot || "cmd"}"></span>
-          <span><span class="k-name">${esc(it.name)}</span><span class="k-sub">${esc(it.sub || "")}</span></span>
-          <span class="k-meta">${esc(it.meta || (raw ? it.group : ""))}</span></li>`;
+  const hero = $(".hero"), copy = $(".hero-copy"), rack = $("#rack"), units = [...document.querySelectorAll(".unit")];
+  const stack = $("#cases"), cards = [...document.querySelectorAll(".case")];
+  const team = $("#team"), flow = $(".flow"), dots = [...document.querySelectorAll(".flow li")];
+  let vh = 0, vw = 0, max = 0, m = {}, lastY = scrollY, queued = false;
+
+  function measure(){
+    vh = innerHeight; vw = root.clientWidth;
+    stack.classList.remove("stack");
+    /* pin the case studies only where a whole card fits on screen */
+    const pinned = vw > 960 && cards.length > 1 && vh >= 640;
+    if (pinned) stack.classList.add("stack");
+    if (pinned && Math.max(...cards.map(c => c.offsetHeight)) > vh - 108) stack.classList.remove("stack");
+    m.pinned = stack.classList.contains("stack");
+    let y = pageTop(stack);
+    cards.forEach((c, i) => {
+      const cs = getComputedStyle(c);
+      y += parseFloat(cs.marginTop); c._t = y; c._h = c.offsetHeight; c._pin = 76 + i * 14;
+      y += c._h + parseFloat(cs.marginBottom);
+    });
+    items.forEach(o => { o.t = pageTop(o.el); o.h = o.el.offsetHeight; });
+    m.hero = hero.offsetHeight; m.copy = pageTop(copy); m.copyH = copy.offsetHeight; m.rack = pageTop(rack); m.rackH = rack.offsetHeight;
+    m.team = pageTop(team); m.teamH = team.offsetHeight; m.flow = pageTop(flow); m.flowH = flow.offsetHeight;
+    m.mc = pageTop(mcSec);
+    max = root.scrollHeight - vh;
+    frame();
+  }
+
+  /* 0 to 1 as something at page position t rises into view. Always done by
+     the end of the page, and already done for what the first screen shows. */
+  const arrive = (t, y, lag = 0) => {
+    if (t < vh) return 1;
+    const a = t - vh * (.98 - lag), b = Math.min(t - vh * (.72 - lag), max - 4);
+    return b <= a ? 1 : clamp((y - a) / (b - a));
+  };
+  const leave = (bottom, y) => clamp((bottom - y - 30) / (vh * .16));
+
+  function frame(){
+    queued = false;
+    const y = Math.max(0, scrollY);
+    set(prog, "--read", max > 0 ? (y / max).toFixed(4) : 0);
+
+    const h = clamp(y / m.hero);
+    if (y < m.hero + 100){
+      set(hero, "--hp", h.toFixed(3));
+      const c = clamp((y - Math.max(0, m.copy - 90)) / (m.copyH * .8));
+      set(copy, "opacity", (1 - c).toFixed(3)); set(copy, "translate", `0 ${(c * -50).toFixed(1)}px`);
+      const r = clamp((y - Math.max(0, m.rack - 70)) / (m.rackH * .85));
+      units.forEach((u, i) => {
+        const p = clamp(r * 2.1 - i * .11);
+        set(u, "translate", `${((i % 2 ? 1 : -1) * p * p * 130).toFixed(1)}px 0`); set(u, "opacity", (1 - p * p).toFixed(3));
       });
-      list.innerHTML = html || `<li class="kbar-empty" role="presentation">No match. Try a project, a tool (e.g. "podman"), or "filter".</li>`;
-      count.textContent = `${shown.length} result${shown.length === 1 ? "" : "s"}`;
-      q.setAttribute("aria-activedescendant", shown.length ? `k-${sel}` : "");
     }
-    function select(i){
-      if (!shown.length) return;
-      sel = (i + shown.length) % shown.length;
-      list.querySelectorAll(".kbar-item").forEach(el => el.setAttribute("aria-selected", String(+el.dataset.i === sel)));
-      q.setAttribute("aria-activedescendant", `k-${sel}`);
-      $(`#k-${sel}`)?.scrollIntoView({ block: "nearest" });
+
+    for (const o of items){
+      if (o.t > y + vh * 1.3 || o.t + o.h < y - vh * .5) { if (o.t > y) set(o.el, "opacity", arrive(o.t, y, o.lag) ? "1" : "0"); continue; }
+      const a = out(arrive(o.t, y, o.lag)), l = leave(o.t + o.h, y);
+      set(o.el, "opacity", (a * l).toFixed(3));
+      set(o.el, "translate", a === 1 && l === 1 ? "none" : `${((o.x && vw > 960 ? o.x : 0) * (1 - a)).toFixed(1)}px ${(o.y * (1 - a) - 30 * (1 - l)).toFixed(1)}px`);
+      if (o.s) set(o.el, "scale", a === 1 ? "none" : (o.s + (1 - o.s) * a).toFixed(4));
     }
-    function run(i){
-      const it = shown[i]; if (!it) return;
-      kbar.close();
-      it.run();
-    }
-    function open(){
-      if (kbar.open) return;
-      q.value = ""; sel = 0; render();
-      kbar.showModal();
-      q.focus();
-    }
-    q.addEventListener("input", () => { sel = 0; render(); });
-    q.addEventListener("keydown", (e) => {
-      if (e.key === "ArrowDown"){ e.preventDefault(); select(sel + 1); }
-      else if (e.key === "ArrowUp"){ e.preventDefault(); select(sel - 1); }
-      else if (e.key === "Enter"){ e.preventDefault(); run(sel); }
+
+    /* case studies: each pins, then settles back and fades as the next covers it */
+    cards.forEach((c, i) => {
+      const a = out(arrive(c._t, y)), next = cards[i + 1];
+      let cover = 0;
+      if (m.pinned && next) cover = clamp(1 - (next._t - y - next._pin) / (c._h * .9));
+      const l = m.pinned ? 1 : leave(c._t + c._h, y);
+      set(c, "opacity", (a * l * (1 - cover * .55)).toFixed(3));
+      set(c, "scale", a === 1 && !cover ? "none" : ((.94 + .06 * a) * (1 - cover * .07)).toFixed(4));
     });
-    list.addEventListener("click", (e) => { const li = e.target.closest(".kbar-item"); if (li) run(+li.dataset.i); });
-    list.addEventListener("mousemove", (e) => { const li = e.target.closest(".kbar-item"); if (li && +li.dataset.i !== sel) select(+li.dataset.i); });
-    kbar.addEventListener("click", (e) => { if (e.target === kbar) kbar.close(); }); /* backdrop */
-    $("#kbar-open").addEventListener("click", open);
-    document.addEventListener("keydown", (e) => {
-      const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || e.target.isContentEditable;
-      if ((e.key === "k" || e.key === "K") && (e.ctrlKey || e.metaKey)){ e.preventDefault(); kbar.open ? kbar.close() : open(); }
-      else if (e.key === "/" && !typing && !e.ctrlKey && !e.metaKey && !e.altKey){ e.preventDefault(); open(); }
+
+    /* the leadership band opens to full width, then closes behind you */
+    const open = Math.min(arrive(m.team + vh * .12, y), clamp((m.team + m.teamH - y) / (vh * .4)));
+    const inset = (1 - out(open)) * 7;
+    set(team, "clipPath", open === 1 ? "none" : `inset(0 ${inset.toFixed(2)}% round ${(inset * 7).toFixed(1)}px)`);
+    const draw = clamp((y - (m.flow - vh * .82)) / (vh * .42));
+    set(flow, "--draw", draw.toFixed(3));
+    dots.forEach((d, i) => set(d, "--pop", out(clamp((draw - i / dots.length * .95) * 7)).toFixed(3)));
+
+    /* the console tips up like a screen being raised */
+    const c = out(arrive(m.mc, y));
+    set(mcSec, "transform", c === 1 ? "none" : `perspective(1400px) translateY(${((1 - c) * 70).toFixed(1)}px) rotateX(${((1 - c) * 14).toFixed(2)}deg)`);
+    set(mcSec, "opacity", (.2 + .8 * c).toFixed(3));
+
+    /* header steps aside going down, comes back going up */
+    if (y < 120 || y < lastY - 6) bar.classList.remove("away");
+    else if (y > lastY + 6) bar.classList.add("away");
+    if (Math.abs(y - lastY) > 6) lastY = y;
+  }
+  const queue = () => { if (!queued){ queued = true; requestAnimationFrame(frame); } };
+  addEventListener("scroll", queue, { passive: true });
+  addEventListener("resize", measure);
+  addEventListener("load", measure);
+  document.fonts?.ready.then(measure);
+  if ("ResizeObserver" in window) new ResizeObserver(() => { if (root.scrollHeight - innerHeight !== max) measure(); }).observe(document.body);
+  /* tabbing to something that has scrolled partly away still shows it */
+  document.addEventListener("focusin", queue);
+  measure();
+})();
+
+/* Command palette (after Watermelon UI's CommandSearch): "/" or
+   Ctrl/Cmd+K opens it; jump to a project, filter, section or action. */
+(function palette(){
+  const kbar = $("#kbar"), q = $("#kbar-q"), list = $("#kbar-list"), count = $("#kbar-count");
+  if (!kbar || !kbar.showModal) { $("#kbar-open")?.remove(); return; }
+  const clickFilter = (key) => filterWrap.querySelector(`.fbtn[data-key="${key}"]`)?.click();
+  const go = (sel) => $(sel)?.scrollIntoView({ behavior: REDUCED ? "auto" : "smooth" });
+  const themeBtn = $("#theme-toggle");
+  const items = [
+    ...[["Selected work", "#work"], ["Leadership", "#team"], ["After hours", "#after"], ["Every project", "#projects-band"], ["What's next", "#roadmap"]]
+      .filter(([, sel]) => !$(sel)?.hidden)
+      .map(([name, sel]) => ({ group: "Jump to", name, sub: "section", run: () => go(sel) })),
+    ...[...filterWrap.querySelectorAll(".fbtn")].map(b => ({
+      group: "Filter", name: `Show: ${b.firstChild.textContent.trim()}`, sub: `${b.querySelector(".cnt").textContent} projects`,
+      run: () => { clickFilter(b.dataset.key); go("#projects"); } })),
+    ...countPool.map(p => ({
+      group: "Projects", name: p.name, sub: p.tagline, meta: CATS[p.category], dot: p.status,
+      hay: `${p.name} ${p.tagline} ${p.stack.join(" ")} ${CATS[p.category]} ${STATUS[p.status].label}`.toLowerCase(),
+      run: () => openDetail(p.id) })),
+    { group: "Actions", name: "Toggle light / dark", sub: "theme", run: () => themeBtn?.click() },
+    { group: "Actions", name: "Print the district handout", sub: "File > Print layout", run: () => setTimeout(() => window.print(), 50) },
+    { group: "Actions", name: "Open GitHub", sub: "github.com/JasonCamp311", run: () => window.open("https://github.com/JasonCamp311", "_blank", "noopener") },
+  ];
+  items.forEach(it => { it.hay = it.hay || `${it.name} ${it.sub} ${it.group}`.toLowerCase(); });
+
+  let shown = [], sel = 0;
+  function score(it, words, raw){
+    const name = it.name.toLowerCase();
+    let s = 0;
+    for (const w of words){
+      if (!it.hay.includes(w)) return -1;
+      s += name.includes(w) ? 3 : 1;
+    }
+    if (name.startsWith(raw)) s += 5;
+    return s;
+  }
+  function render(){
+    const raw = q.value.trim().toLowerCase();
+    const words = raw.split(/\s+/).filter(Boolean);
+    shown = raw
+      ? items.map(it => ({ it, s: score(it, words, raw) })).filter(r => r.s >= 0)
+          .sort((a, b) => b.s - a.s).map(r => r.it)
+      : items;
+    sel = Math.min(sel, Math.max(0, shown.length - 1));
+    let html = "", group = "";
+    shown.forEach((it, i) => {
+      if (!raw && it.group !== group){ group = it.group; html += `<li class="kbar-group" role="presentation">${esc(group)}</li>`; }
+      html += `<li class="kbar-item" role="option" id="k-${i}" data-i="${i}" aria-selected="${i === sel}">
+        <span class="k-dot ${it.dot || "cmd"}"></span>
+        <span><span class="k-name">${esc(it.name)}</span><span class="k-sub">${esc(it.sub || "")}</span></span>
+        <span class="k-meta">${esc(it.meta || (raw ? it.group : ""))}</span></li>`;
     });
-  })();
+    list.innerHTML = html || `<li class="kbar-empty" role="presentation">No match. Try a project, a tool (e.g. "podman"), or "filter".</li>`;
+    count.textContent = `${shown.length} result${shown.length === 1 ? "" : "s"}`;
+    q.setAttribute("aria-activedescendant", shown.length ? `k-${sel}` : "");
+  }
+  function select(i){
+    if (!shown.length) return;
+    sel = (i + shown.length) % shown.length;
+    list.querySelectorAll(".kbar-item").forEach(el => el.setAttribute("aria-selected", String(+el.dataset.i === sel)));
+    q.setAttribute("aria-activedescendant", `k-${sel}`);
+    $(`#k-${sel}`)?.scrollIntoView({ block: "nearest" });
+  }
+  function run(i){
+    const it = shown[i]; if (!it) return;
+    kbar.close();
+    it.run();
+  }
+  function open(){
+    if (kbar.open) return;
+    q.value = ""; sel = 0; render();
+    kbar.showModal();
+    q.focus();
+  }
+  q.addEventListener("input", () => { sel = 0; render(); });
+  q.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowDown"){ e.preventDefault(); select(sel + 1); }
+    else if (e.key === "ArrowUp"){ e.preventDefault(); select(sel - 1); }
+    else if (e.key === "Enter"){ e.preventDefault(); run(sel); }
+  });
+  list.addEventListener("click", (e) => { const li = e.target.closest(".kbar-item"); if (li) run(+li.dataset.i); });
+  list.addEventListener("mousemove", (e) => { const li = e.target.closest(".kbar-item"); if (li && +li.dataset.i !== sel) select(+li.dataset.i); });
+  kbar.addEventListener("click", (e) => { if (e.target === kbar) kbar.close(); }); /* backdrop */
+  $("#kbar-open").addEventListener("click", open);
+  document.addEventListener("keydown", (e) => {
+    const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || e.target.isContentEditable;
+    if ((e.key === "k" || e.key === "K") && (e.ctrlKey || e.metaKey)){ e.preventDefault(); kbar.open ? kbar.close() : open(); }
+    else if (e.key === "/" && !typing && !e.ctrlKey && !e.metaKey && !e.altKey){ e.preventDefault(); open(); }
+  });
 })();
 </script>
 </body>
