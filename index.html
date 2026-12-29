@@ -745,10 +745,10 @@ const ALSO = [
 /* After hours: the first one is shown large. at = which part of the image to keep. */
 const PLAY = [
   { id: "newtone", img: "assets/newtone-room.jpg", at: "center", text: "A music studio I built for myself: patchable synths that compute every wave in code, a drum machine, a mixer, and lessons for a beginner like me. My cats, Fig and Newton, supervise." },
-  { id: "party-theater", img: "assets/party-theater.jpg", at: "center", text: "Movie night for friends in different cities. Pick a film in a 3D video store, then watch it in sync." },
+  { id: "party-theater", img: "assets/party-theater-marquee.jpg", at: "center", text: "Movie night for friends in different cities. Pick a film in a 3D video store, then watch it in sync." },
   { id: "recipe-book", img: "assets/recipe-book-home.jpg", at: "center", text: "My dad's cooking, kept for good, with a step-by-step cook mode and automatic timers." },
   { id: "pickem-bench", img: "assets/pickem-bench-card.jpg", at: "top", text: "Six AI models picked NFL games for a season. An honest scoreboard found none beat the market." },
-  { id: "onewheel", img: "assets/onewheel-carve.jpg", at: "center", text: "A physics sandbox where the wipeouts come from real motor math." },
+  { id: "krimberlee", img: "assets/krimberlee-room.jpg", at: "center", text: "A pet rat with a mind of her own. She runs on an AI model at home, builds her own furniture, and messages me when she gets lonely." },
   { id: "mcp-servers", img: "assets/art-mcp.svg", at: "center", text: "Seven small servers that let an AI assistant check on my home systems, safely." },
   { id: "overnight-agents", img: "assets/art-overnight.svg", at: "center", text: "AI agents that write and review code while I sleep, and never merge it without me." },
 ];
@@ -1628,8 +1628,11 @@ const PROJECTS = [
       "November 2026: a parallel rebuild in Unreal Engine 5 for realistic lighting, starting with the video store and two venues; playback, HDR, and sync already work against the same room server, and the web app stays live for friends meanwhile"
     ],
     media: [
-      { type: "img", src: "assets/party-theater.jpg", caption: "Theater room view" },
-      { type: "img", src: "assets/party-theater-lobby.jpg", caption: "Lobby with the avatar customizer, captured live from the dev server" }
+      { type: "img", src: "assets/party-theater-marquee.jpg", caption: "Lincoln Square, one of the theaters in the Unreal Engine rebuild. Every film on the posters is made up." },
+      { type: "img", src: "assets/party-theater-newton-hall.jpg", caption: "The lobby of Newton Hall, named after my cat (Unreal rebuild)" },
+      { type: "img", src: "assets/party-theater-store.jpg", caption: "Inside the video store (Unreal rebuild)" },
+      { type: "img", src: "assets/party-theater.jpg", caption: "The web app: two people watching in sync" },
+      { type: "img", src: "assets/party-theater-lobby.jpg", caption: "The web app: lobby with the avatar customizer, captured live from the dev server" }
     ],
     code: {
       lang: "typescript",
@@ -1656,6 +1659,29 @@ currentPlayback(): PlaybackState {
   };
 }`
     }
+  },
+  {
+    id: "krimberlee",
+    name: "Krimberlee",
+    category: "personal",
+    status: "build",
+    period: "2026",
+    tagline: "A pet rat who lives in a 3D room, thinks with an AI model on my home server, and decides for herself what to do all day.",
+    summary: "Krimberlee is an experiment in giving a small AI character a life of her own. She lives in a three.js room, and a 12-billion-parameter open model on my home server picks what she does next: eat, nap, run on her wheel, start a project, or build something. She keeps memories and a diary, and she messages me on Discord when she is lonely or wants something for her room. Plain code sets the rules of her world, so the model chooses what to do and the code decides what is possible.",
+    stack: ["Node", "Three.js", "Ollama (12B open model, local)", "Server-sent events", "Discord", "ffmpeg", "Jellyfin Live TV"],
+    impact: [
+      "Designs her own furniture: the model describes an object in layers from a fixed vocabulary, and code turns that into 3D geometry. It never writes or runs code.",
+      "84 creations in her album as of December 24, 2026",
+      "Real weather outside her window, and she notices when a film starts or a service goes down on the home server",
+      "Wishes: she asks for things, and I build the ones I like into her room",
+      "Ran five days untouched with no errors: 13 projects finished and 31 naps, all by choice",
+      "The first long check-in found her stuck in a loop, building 49 things without sleeping; scarcer materials, a real need for sleep, and a record of her own habits fixed it",
+      "Has her own live TV channel on the home media server",
+      "Carries on by instinct when the model is off"
+    ],
+    media: [
+      { type: "img", src: "assets/krimberlee-room.jpg", caption: "Krimberlee at home, with some of the things she has built" }
+    ]
   },
   {
     id: "feral",
